@@ -1,1206 +1,333 @@
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>더박스 상담 신청 | THE BOX 부산 영어회화</title>
   <meta name="description" content="부산 서면 영어회화 커뮤니티 더박스 사전 상담 신청. 원어민 스터디·아카데미 상담을 위한 간단한 신청서를 작성해주세요.">
   <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://busanthebox-coder.github.io/consultation/">
-  <link rel="icon" href="/consultation/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="더박스 상담 신청 | THE BOX 부산 영어회화">
   <meta property="og:description" content="부산 서면 영어회화 커뮤니티 더박스 사전 상담 신청 페이지입니다.">
   <meta property="og:image" content="https://busanthebox-coder.github.io/thebox/intro/og-image.jpg">
   <meta property="og:url" content="https://busanthebox-coder.github.io/consultation/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;700&display=swap"
-    rel="stylesheet">
-  <script src="./assets/video-guide.js?v=9ae6f5b" defer></script>
+  <link rel="canonical" href="https://busanthebox-coder.github.io/consultation/">
+  <link rel="icon" href="/consultation/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
-    :root {
-      --red: #C13030;
-      --cream: #FDF7F0;
-      --dark: #141010;
-      --off: #1E1818;
-      --warm: #F5EBE0;
-      --tan: #E2D0BC;
-      --muted: #8A7060;
-      --white: #FFFFFF;
-      --yellow: #F5C842;
-      --green: #4CAF6A;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
-      background: var(--cream);
-      color: var(--dark);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* TOPBAR */
-    .topbar {
-      background: var(--red);
-      padding: 10px 0;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .topbar-track {
-      display: inline-flex;
-      gap: 0;
-      animation: marquee 22s linear infinite;
-    }
-
-    .topbar-track span {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #fff;
-      padding: 0 28px;
-    }
-
-    .topbar-track span.dot {
-      color: rgba(255, 255, 255, .35);
-      padding: 0 6px;
-    }
-
-    @keyframes marquee {
-      0% {
-        transform: translateX(0)
-      }
-
-      100% {
-        transform: translateX(-50%)
-      }
-    }
-
-    /* HEADER */
-    header {
-      background: var(--cream);
-      border-bottom: 2px solid var(--dark);
-      padding: 0 48px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo,
-    .logo:link,
-    .logo:visited,
-    .logo:hover,
-    .logo:active {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 30px;
-      letter-spacing: 3px;
-      color: var(--dark) !important;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-
-    .logo-the {
-      color: var(--dark) !important;
-    }
-
-    .logo-box {
-      color: var(--red) !important;
-    }
-
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      background: var(--red);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      color: #fff;
-      transform: rotate(-4deg);
-      box-shadow: 3px 3px 0 var(--dark);
-      margin-right: 10px;
-    }
-
-    .header-right {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    /* HERO */
-    .form-hero {
-      background: var(--dark);
-      padding: 28px 48px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .form-hero::before {
-      content: '상담';
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 320px;
-      letter-spacing: 4px;
-      color: rgba(255, 255, 255, .025);
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    .form-hero::after {
-      content: '';
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 400px;
-      height: 400px;
-      background: var(--red);
-      border-radius: 50%;
-      opacity: .07;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 700px;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--red);
-      color: #fff;
-      padding: 6px 16px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--yellow);
-      animation: blink 1.4s ease-in-out infinite;
-    }
-
-    @keyframes blink {
-
-      0%,
-      100% {
-        opacity: 1
-      }
-
-      50% {
-        opacity: .2
-      }
-    }
-
-    .hero-h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.1;
-      letter-spacing: 1px;
-      color: #fff;
-      margin-bottom: 16px;
-    }
-
-    .hero-h1 .red {
-      color: var(--red);
-    }
-
-    .hero-ko {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 14px;
-      font-weight: 300;
-      color: rgba(255, 255, 255, .5);
-      letter-spacing: 3px;
-      margin-bottom: 24px;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      color: rgba(255, 255, 255, .55);
-      line-height: 1.85;
-      max-width: 580px;
-    }
-
-    .hero-desc strong {
-      color: rgba(255, 255, 255, .9);
-    }
-
-    .booking-note {
-      margin-top: 16px;
-      padding-left: 12px;
-      border-left: 3px solid var(--yellow);
-      color: rgba(255, 255, 255, .8);
-      font-size: 13px;
-      line-height: 1.7;
-      max-width: 580px;
-    }
-
-    .booking-note strong {
-      color: #fff;
-    }
-
-    #step-1 .step-head {
-      margin-bottom: 24px;
-    }
-
-    #step-1 .step-h2 {
-      font-size: 32px;
-      line-height: 1.3;
-      letter-spacing: 0;
-    }
-
-    .program-guide {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin: 0 0 16px;
-    }
-
-    .program-guide > div {
-      padding: 14px;
-      border: 1px solid var(--tan);
-      border-radius: 10px;
-      background: var(--cream);
-    }
-
-    .program-guide dt {
-      margin-bottom: 6px;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .program-guide dd,
-    .choice-hint {
-      font-size: 13px;
-      line-height: 1.7;
-      color: #685347;
-    }
-
-    .choice-hint {
-      margin-top: 10px;
-    }
-
-    .program-videos {
-      margin: 0 0 20px;
-      scroll-margin-top: 150px;
-      border: 1px solid var(--tan);
-      border-radius: 10px;
-      background: var(--cream);
-      overflow: hidden;
-    }
-
-    .program-videos > summary {
-      padding: 15px 14px;
-      color: var(--dark);
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.6;
-      cursor: pointer;
-    }
-
-    .video-guide-body {
-      padding: 16px 14px;
-    }
-
-    .video-guide-intro,
-    .video-status,
-    .video-review-note,
-    .video-direct-link {
-      color: #685347;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .video-length-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .video-length-button {
-      padding: 11px 8px;
-      border: 1px solid var(--tan);
-      border-radius: 8px;
-      background: var(--white);
-      color: var(--dark);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.5;
-      cursor: pointer;
-    }
-
-    .video-length-button[aria-pressed="true"] {
-      background: var(--red);
-      color: var(--white);
-      border-color: var(--red);
-    }
-
-    .video-length-button:focus-visible,
-    .program-videos > summary:focus-visible,
-    .video-version-select:focus-visible {
-      outline: 3px solid var(--dark);
-      outline-offset: 3px;
-    }
-
-    .video-version-choice {
-      margin: 12px 0;
-    }
-
-    .video-version-choice label {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--dark);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .video-version-select {
-      width: 100%;
-      min-width: 0;
-      padding: 11px 8px;
-      border: 1px solid var(--tan);
-      border-radius: 8px;
-      background: var(--white);
-      color: var(--dark);
-      font: inherit;
-      font-size: 13px;
-    }
-
-    .video-review-note,
-    .video-direct-link {
-      margin-top: 8px;
-    }
-
-    .video-status {
-      margin: 10px 0;
-    }
-
-    .program-video {
-      display: block;
-      width: 100%;
-      max-width: 360px;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 8px;
-      background: #141010;
-    }
-
-    .video-direct-link a {
-      color: var(--red);
-      font-weight: 700;
-      text-underline-offset: 3px;
-    }
-
-    .video-error {
-      margin-top: 10px;
-      color: var(--red);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .program-videos [hidden] {
-      display: none !important;
-    }
-
-    @media (max-width: 480px) {
-      .program-guide {
-        grid-template-columns: 1fr;
-      }
-
-      .prog-steps {
-        min-width: 0;
-        gap: 6px;
-      }
-
-      .prog-sep {
-        width: 16px;
-        flex-shrink: 1;
-      }
-    }
-
-    /* PROGRESS */
-    .progress-wrap {
-      background: var(--white);
-      border-bottom: 2px solid var(--tan);
-      padding: 0 48px;
-      position: sticky;
-      top: 64px;
-      z-index: 99;
-    }
-
-    .progress-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 0;
-      gap: 16px;
-    }
-
-    .prog-steps {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex: 1;
-    }
-
-    .prog-step {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--tan);
-      transition: color .3s;
-    }
-
-    .prog-step.active {
-      color: var(--red);
-    }
-
-    .prog-step.done {
-      color: var(--green);
-    }
-
-    .prog-step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--tan);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      transition: background .3s;
-      flex-shrink: 0;
-    }
-
-    .prog-step.active .prog-step-num {
-      background: var(--red);
-    }
-
-    .prog-step.done .prog-step-num {
-      background: var(--green);
-    }
-
-    .prog-sep {
-      width: 24px;
-      height: 2px;
-      background: var(--tan);
-      border-radius: 1px;
-      flex-shrink: 0;
-      transition: background .3s;
-    }
-
-    .prog-sep.done {
-      background: var(--green);
-    }
-
-    .prog-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    /* FORM */
-    .form-container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 56px 24px 80px;
-    }
-
-    .form-step {
-      display: none;
-    }
-
-    .form-step.active {
-      display: block;
-      animation: stepIn .4s cubic-bezier(.34, 1.56, .64, 1);
-    }
-
-    @keyframes stepIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(.98)
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1)
-      }
-    }
-
-    .step-head {
-      margin-bottom: 36px;
-    }
-
-    .step-tag {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 4px;
-      margin-bottom: 14px;
-    }
-
-    .step-h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(36px, 6vw, 56px);
-      line-height: .9;
-      letter-spacing: 2px;
-      color: var(--dark);
-      margin-bottom: 10px;
-    }
-
-    .step-h2 .red {
-      color: var(--red);
-    }
-
-    .step-sub {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-      font-weight: 500;
-    }
-
-    .field-group {
-      margin-bottom: 22px;
-    }
-
-    .field-group.half-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--dark);
-      margin-bottom: 8px;
-    }
-
-    .field-label .req {
-      color: var(--red);
-      margin-left: 3px;
-    }
-
-    .field-label .opt {
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
-      color: var(--muted);
-      margin-left: 6px;
-    }
-
-    .field-input,
-    .field-textarea {
-      width: 100%;
-      padding: 13px 16px;
-      border: 2px solid var(--dark);
-      border-radius: 8px;
-      font-size: 15px;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
-      background: var(--white);
-      color: var(--dark);
-      outline: none;
-      transition: border-color .2s, box-shadow .2s;
-    }
-
-    .field-input:focus,
-    .field-textarea:focus {
-      border-color: var(--red);
-      box-shadow: 3px 3px 0 rgba(193, 48, 48, .15);
-    }
-
-    .field-input::placeholder,
-    .field-textarea::placeholder {
-      color: var(--tan);
-    }
-
-    .field-textarea {
-      min-height: 110px;
-      resize: vertical;
-      line-height: 1.6;
-    }
-
-    .field-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill-group.col2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .pill-item input[type="radio"],
-    .pill-item input[type="checkbox"] {
-      display: none;
-    }
-
-    .pill-item label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 18px;
-      border: 2px solid var(--tan);
-      border-radius: 8px;
-      background: var(--white);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all .15s;
-      line-height: 1.4;
-      user-select: none;
-    }
-
-    .pill-item label:hover {
-      border-color: var(--dark);
-      color: var(--dark);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--tan);
-    }
-
-    .pill-item input:checked+label {
-      background: var(--red);
-      color: #fff;
-      border-color: var(--red);
-      box-shadow: 3px 3px 0 var(--dark);
-      transform: translate(-1px, -1px);
-    }
-
-    .pill-emoji {
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .cond-field {
-      margin-top: 12px;
-      padding: 16px 18px;
-      background: var(--warm);
-      border: 2px solid var(--tan);
-      border-radius: 8px;
-      animation: fadeDown .25s ease;
-    }
-
-    @keyframes fadeDown {
-      from {
-        opacity: 0;
-        transform: translateY(-8px)
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0)
-      }
-    }
-
-    .cond-field .field-input,
-    .cond-field .field-textarea {
-      background: var(--white);
-    }
-
-    .form-divider {
-      border: none;
-      border-top: 1px dashed var(--tan);
-      margin: 28px 0;
-    }
-
-    .field-error {
-      display: none;
-      color: var(--red);
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 8px;
-      padding: 10px 14px;
-      background: rgba(193, 48, 48, .07);
-      border-radius: 6px;
-      border-left: 3px solid var(--red);
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 12px;
-      margin-top: 36px;
-    }
-
-    .btn-next {
-      flex: 1;
-      padding: 16px 24px;
-      background: var(--red);
-      color: #fff;
-      border: 2px solid var(--red);
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      cursor: pointer;
-      box-shadow: 4px 4px 0 var(--dark);
-      transition: transform .15s, box-shadow .15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-next:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--dark);
-    }
-
-    .btn-next:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-back {
-      padding: 16px 20px;
-      background: transparent;
-      color: var(--dark);
-      border: 2px solid var(--dark);
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      cursor: pointer;
-      box-shadow: 4px 4px 0 var(--tan);
-      transition: transform .15s, box-shadow .15s;
-    }
-
-    .btn-back:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--tan);
-    }
-
-    .success-box {
-      display: none;
-      text-align: center;
-      padding: 56px 32px;
-      animation: stepIn .5s cubic-bezier(.34, 1.56, .64, 1);
-    }
-
-    .success-icon {
-      font-size: 80px;
-      margin-bottom: 24px;
-    }
-
-    .success-tag {
-      display: inline-block;
-      background: var(--green);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 4px;
-      margin-bottom: 20px;
-    }
-
-    .success-h {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(40px, 7vw, 72px);
-      line-height: .9;
-      color: var(--dark);
-      letter-spacing: 2px;
-      margin-bottom: 16px;
-    }
-
-    .success-h .green {
-      color: var(--green);
-    }
-
-    .success-p {
-      font-size: 16px;
-      color: var(--muted);
-      line-height: 1.75;
-      max-width: 520px;
-      margin: 0 auto 28px;
-    }
-
-    .success-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 0 auto 20px;
-      max-width: 540px;
-    }
-
-    .success-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 24px;
-      min-width: 220px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform .15s, box-shadow .15s;
-    }
-
-    .success-btn.primary {
-      background: var(--red);
-      color: #fff;
-      border: 2px solid var(--red);
-      box-shadow: 4px 4px 0 var(--dark);
-    }
-
-    .success-btn.primary:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--dark);
-    }
-
-    .success-btn.secondary {
-      background: var(--white);
-      color: var(--dark);
-      border: 2px solid var(--dark);
-      box-shadow: 4px 4px 0 var(--tan);
-    }
-
-    .success-btn.secondary:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--tan);
-    }
-
-    .success-btn.sparkle {
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-      background: linear-gradient(135deg, #fffdf7 0%, #fff2b8 42%, #ffffff 58%, #fff7da 100%);
-      color: var(--dark);
-      border: 2px solid var(--dark);
-      box-shadow: 4px 4px 0 var(--tan), 0 0 0 0 rgba(245, 200, 66, .55);
-      animation: sparkleButtonGlow 1.9s ease-in-out infinite;
-    }
-
-    .success-btn.sparkle::before {
-      content: "";
-      position: absolute;
-      inset: -70% -35%;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 16% 32%, rgba(245, 200, 66, 1) 0 5px, transparent 6px),
-        radial-gradient(circle at 30% 68%, rgba(255, 255, 255, .95) 0 4px, transparent 5px),
-        radial-gradient(circle at 82% 26%, rgba(245, 200, 66, .95) 0 4px, transparent 5px),
-        linear-gradient(110deg, transparent 24%, rgba(245, 200, 66, .55) 39%, rgba(255, 255, 255, 1) 49%, rgba(245, 200, 66, .48) 60%, transparent 76%);
-      transform: translateX(-70%) rotate(8deg);
-      animation: sparkleSweep 1.65s ease-in-out infinite;
-    }
-
-    .success-btn.sparkle::after {
-      content: "✦ ✨";
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #F5C842;
-      font-size: 17px;
-      text-shadow: 0 0 10px rgba(245, 200, 66, .85);
-      animation: sparklePop 1.15s ease-in-out infinite;
-    }
-
-    .success-btn.sparkle:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--tan);
-    }
-
-    @keyframes sparkleSweep {
-      0%, 36% {
-        transform: translateX(-70%) rotate(8deg);
-        opacity: .45;
-      }
-
-      58% {
-        opacity: 1;
-      }
-
-      100% {
-        transform: translateX(70%) rotate(8deg);
-        opacity: .45;
-      }
-    }
-
-    @keyframes sparkleButtonGlow {
-      0%, 100% {
-        box-shadow: 4px 4px 0 var(--tan), 0 0 0 0 rgba(245, 200, 66, .46);
-      }
-
-      50% {
-        box-shadow: 4px 4px 0 var(--tan), 0 0 22px 6px rgba(245, 200, 66, .38);
-      }
-    }
-
-    @keyframes sparklePop {
-      0%, 100% {
-        opacity: .7;
-        transform: translateY(-50%) scale(.92) rotate(-10deg);
-      }
-
-      50% {
-        opacity: 1;
-        transform: translateY(-50%) scale(1.22) rotate(10deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .success-btn.sparkle::before,
-      .success-btn.sparkle::after,
-      .topbar-track {
-        animation: none;
-      }
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-
-    .success-help {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.75;
-      max-width: 520px;
-      margin: 0 auto 26px;
-    }
-
-    .success-help a {
-      color: var(--red);
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .success-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 28px;
-      background: var(--dark);
-      color: #fff;
-      border-radius: 8px;
-      border: 2px solid var(--dark);
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 4px 4px 0 var(--tan);
-      transition: transform .15s, box-shadow .15s;
-    }
-
-    .success-back:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--tan);
-    }
-
-    /* 사진촬영 면책 */
-    .photo-disclaimer {
-      font-size: 11px;
-      color: rgba(0, 0, 0, .45);
-      margin-top: 28px;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    .form-card {
-      background: var(--white);
-      border: 2px solid var(--dark);
-      border-radius: 16px;
-      box-shadow: 6px 6px 0 var(--dark);
-      padding: 40px 36px 36px;
-      margin-bottom: 24px;
-    }
-
-    footer {
-      background: var(--dark);
-      padding: 32px 48px;
-      border-top: 2px solid rgba(255, 255, 255, .06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .footer-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
-      letter-spacing: 3px;
-      color: #fff;
-    }
-
-    .footer-logo span {
-      color: var(--red);
-    }
-
-    .footer-info {
-      font-size: 12px;
-      color: rgba(255, 255, 255, .62);
-      line-height: 1.6;
-      text-align: right;
-    }
-
-    .footer-info a {
-      color: rgba(255, 255, 255, .62);
-      text-decoration: none;
-    }
-
-    .consent-box {
-      background: var(--warm);
-      border: 1px solid var(--tan);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-top: 8px;
-    }
-
-    .consent-box summary {
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: .3px;
-      color: var(--dark);
-      cursor: pointer;
-    }
-
-    .consent-box .consent-body {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-top: 10px;
-    }
-
-    .consent-check {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--dark);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .consent-check input {
-      width: 17px;
-      height: 17px;
-      margin-top: 1px;
-      accent-color: var(--red);
-      flex-shrink: 0;
-    }
-
-    .hp-field {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-
-    @media(max-width:768px) {
-      .topbar {
-        display: none;
-      }
-
-      header {
-        padding: 0 20px;
-        height: 56px;
-      }
-
-      .form-hero {
-        padding: 24px;
-      }
-
-      .progress-wrap {
-        padding: 0 20px;
-        top: 56px;
-      }
-
-      .form-container {
-        padding: 40px 20px 60px;
-      }
-
-      .field-group.half-row {
-        grid-template-columns: 1fr;
-      }
-
-      .pill-group.col2 {
-        grid-template-columns: 1fr;
-      }
-
-      .form-card {
-        padding: 28px 20px;
-      }
-
-      .success-actions {
-        flex-direction: column;
-      }
-
-      .success-btn {
-        width: 100%;
-        min-width: 0;
-      }
-
-      footer {
-        flex-direction: column;
-        gap: 12px;
-        padding: 28px 24px;
-      }
-
-      .footer-info {
-        text-align: center;
-      }
-    }
+/* 흰 종이 신청서. 인쇄된 글은 검정, 사람이 적은 것은 전부 파란 볼펜, 빨강은 필수 표시·안내·단추에만 쓴다 */
+:root{--ink:#14171f;--sub:#525a6a;--dim:#6b7383;--rule:#868d9b;--hair:#e1e4ea;--pen:#1f45b5;--red:#e31b23;--redh:#c0151c;--mark:#ffe14d;--out:cubic-bezier(.23,1,.32,1);--pad:max(40px,calc(50vw - 580px));--side:280px;--gap:96px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:76px;color-scheme:light}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.65;letter-spacing:-.018em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{touch-action:manipulation}
+strong{font-weight:700}
+main{flex:1;display:flex;flex-direction:column}
+.two{display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gap)}
+.hl{background:linear-gradient(transparent 56%,var(--mark) 56% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.12em}
+.req{color:var(--red)}
+:focus-visible{outline:3px solid #2550d6;outline-offset:5px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+
+/* 머리 */
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px;padding:0 var(--pad)}
+.logo,.footer-logo{display:flex;gap:.26em;font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo{padding:14px 0}
+.logo-box{color:var(--red)}
+.header-right{font-size:16px;font-weight:600;color:var(--sub)}
+.hold header{position:relative}.hold header:after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:3px;background:var(--ink)}
+
+/* 진행: 선 하나가 네 번에 나눠 이어진다 */
+.progress-wrap{position:sticky;top:0;z-index:5;padding:0 var(--pad);background:#fff}
+.prog-label{font-size:16px;font-weight:700;line-height:24px;padding:4px 0 10px;font-variant-numeric:tabular-nums}
+.prog-steps{display:flex;height:3px;background:#d3d7df}
+.prog-step{flex:1;overflow:hidden}
+.prog-step:after{content:"";display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .24s var(--out)}
+.prog-step.active:after,.prog-step.done:after{transform:none}
+.prog-sep{display:none}
+
+/* 제목 */
+.form-hero{padding:60px var(--pad) 72px}
+.hero-h1{font-size:min(104px,8.5vw);line-height:1.14;letter-spacing:-.062em;font-weight:800;margin-left:-.035em;margin-bottom:52px}
+.hero-en{font-size:.27em;font-weight:600;letter-spacing:.01em;color:var(--sub);margin-left:.5em;white-space:nowrap}
+.hero-tag{font-weight:700;line-height:35px}
+.hero-desc,.booking-note{font-size:21px;line-height:1.68;letter-spacing:-.028em;max-width:31em;text-wrap:pretty}
+.booking-note{margin-top:16px}
+[data-step="2"] .form-hero,[data-step="3"] .form-hero,[data-step="4"] .form-hero,[data-step="done"] .form-hero,[data-step="done"] .rules-wrap{display:none}
+
+[data-step="2"] .form-container:before,[data-step="3"] .form-container:before,[data-step="4"] .form-container:before{display:none}
+
+/* 홀딩 규정 */
+.rules-wrap{padding:52px var(--pad) 72px;position:relative}
+.rules-wrap:before,.form-container:before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:var(--ink)}
+.rules-title{font-size:38px;line-height:1.2;letter-spacing:-.05em;font-weight:800}
+.rules-list{list-style:none}
+.rules-list li{max-width:37em;padding-left:1em;text-indent:-1em;color:#2b303b;text-wrap:pretty}
+.rules-list li:before{content:"·";display:inline-block;width:1em;text-indent:0;font-weight:800;color:var(--ink)}
+.rules-list li>*{text-indent:0}
+.rules-list li+li{margin-top:11px}
+.rules-list strong{color:var(--ink)}
+.rules-tickets{margin-top:36px}
+.ticket{display:flex;align-items:center;min-height:62px;border-top:1px solid var(--hair);line-height:1.4}
+.ticket:last-child{border-bottom:1px solid var(--hair)}
+.ticket-count{font-size:24px;font-weight:800;letter-spacing:-.04em;width:70px;font-variant-numeric:tabular-nums}
+.ticket-label{color:var(--sub);margin-left:.45em;width:88px}
+.ticket-hold{font-weight:700;margin-left:auto;white-space:nowrap}
+.bx{display:block;width:calc(var(--n)*19px);height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='14'%3E%3Crect x='.6' y='.6' width='12.8' height='12.8' rx='1.6' fill='none' stroke='%235b6272' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/19px 14px repeat-x}
+
+/* 신청서 */
+.form-container{position:relative;flex:1;padding:56px var(--pad) 128px}
+.form-step{display:none}
+.form-step.active{display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gap);align-items:start}
+/* 처음 열 때는 가만히 있고, 단계를 옮길 때만 가는 쪽에서 들어온다 */
+.moved .form-step.active{animation:sheet .22s var(--out)}
+@keyframes sheet{from{opacity:0;transform:translateX(var(--from,0px))}}
+.form-step>*{grid-column:2}
+.form-step>.step-head{grid-column:1;grid-row:1/span 12;position:sticky;top:88px}
+.step-tag{font-weight:700;font-size:17px;line-height:1.5}
+.step-h2{font-size:50px;line-height:1.17;letter-spacing:-.058em;font-weight:800;margin:10px 0 16px -.03em}
+.step-sub{font-size:17px;line-height:1.62;color:var(--sub);max-width:15.5em;text-wrap:pretty}
+.field-group+.field-group{margin-top:48px}
+.half-row{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.field-label{display:block;font-size:28px;line-height:1.36;font-weight:700;letter-spacing:-.045em;text-wrap:pretty}
+.field-label .req{margin-left:.12em}
+.opt{font-size:18px;font-weight:500;letter-spacing:-.02em;color:var(--sub);white-space:nowrap;margin-left:.1em}
+.field-hint,.choice-hint{font-size:17px;line-height:1.6;color:var(--sub);margin-top:12px;max-width:36em}
+.form-divider{border:0;height:1px;background:var(--hair);margin:56px 0 50px}
+
+/* 적는 칸: 줄 하나. 누르면 왼쪽부터 검게 이어진다 */
+.ln{position:relative;display:block}
+.ln:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s var(--out);pointer-events:none}
+.ln:focus-within:after{transform:none}
+.field-input,.field-textarea{display:block;width:100%;border:0;border-radius:0;outline:0;background:none;color:var(--pen);caret-color:var(--pen);font-weight:600;font-size:24px;letter-spacing:-.03em;-webkit-appearance:none;appearance:none}
+.field-input{height:62px;line-height:1.3;border-bottom:1px solid var(--rule)}
+.field-textarea{--h:46px;line-height:var(--h);height:calc(var(--h)*var(--r,2) + 8px);padding-top:8px;overflow:hidden;resize:none;font-size:22px;background:repeating-linear-gradient(transparent 0 calc(var(--h) - 1px),var(--rule) calc(var(--h) - 1px) var(--h)) 0 0/100% calc(100% - 8px) no-repeat border-box;margin-top:8px}
+.ln:has(.field-textarea):after{bottom:8px}
+.field-input::placeholder,.field-textarea::placeholder{color:var(--dim);font-weight:400;opacity:1}
+.field-input:-webkit-autofill,.field-input:-webkit-autofill:focus{-webkit-text-fill-color:var(--pen);-webkit-box-shadow:0 0 0 99px #fff inset}
+
+/* 고르는 칸: 고르면 볼펜으로 체크한다 */
+.pill-group{display:flex;flex-wrap:wrap;column-gap:56px;margin-top:14px}
+.pill-group.col2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}
+.pill-item{position:relative;--y:28px}
+.pill-item input,.consent-check input,.quota-ack input{position:absolute;opacity:0;width:26px;height:26px;margin:0;pointer-events:none}
+.pill-item input{left:0;top:calc(var(--y) - 13px)}
+.pill-item label,.consent-check,.quota-ack{position:relative;display:block;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pill-item label{padding:13px 10px 13px 42px;font-size:21px;line-height:30px;letter-spacing:-.035em;font-weight:500}
+.pill-item label:before,.consent-check span:before,.quota-ack span:before{content:"";position:absolute;left:0;top:calc(var(--y) - 12px);width:24px;height:24px;border:1.5px solid #5b6272;border-radius:3px;background:#fff}
+.pill-item input[type=radio]+label:before{border-radius:50%}
+.pill-item label:after,.consent-check span:after,.quota-ack span:after{content:"";position:absolute;left:-7px;top:calc(var(--y) - 30px);width:46px;height:46px;background:var(--tk) 0 0/contain no-repeat;opacity:0;-webkit-clip-path:inset(-9% 109% -9% -9%);clip-path:inset(-9% 109% -9% -9%);transition:opacity .12s linear,clip-path 0s .12s,-webkit-clip-path 0s .12s}
+input:checked+label:after,.consent-check input:checked+span:after,.quota-ack input:checked+span:after{opacity:1;-webkit-clip-path:inset(-9%);clip-path:inset(-9%);transition:clip-path .22s cubic-bezier(.5,.1,.3,1),-webkit-clip-path .22s cubic-bezier(.5,.1,.3,1)}
+.pill-item input:checked+label{font-weight:700}
+.pill-item input:focus-visible+label,.consent-check input:focus-visible+span,.quota-ack input:focus-visible+span{outline:3px solid #2550d6;outline-offset:2px;border-radius:4px}
+@media(hover:hover) and (pointer:fine){
+ .pill-item label:not(:active):hover:after,.consent-check:not(:active):hover span:after,.quota-ack:not(:active):hover span:after{opacity:.17;-webkit-clip-path:inset(-9%);clip-path:inset(-9%);transition:opacity .12s linear}
+ .pill-item input:checked+label:hover:after,.consent-check:hover input:checked+span:after,.quota-ack:hover input:checked+span:after{opacity:1}
+ .btn-next:not(:disabled):hover,.success-btn.primary:hover{background:var(--redh)}
+ .btn-back:hover,.success-back:hover,.success-btn.sparkle:hover,.footer-info a:hover{text-decoration-color:currentColor}
+}
+/* 수준은 한 줄 자 위에 */
+.pill-group.scale{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;column-gap:0;position:relative;margin-top:26px}
+.scale:before{content:"";position:absolute;left:12px;right:calc(100%*1.25/5.25 - 12px);top:15px;height:1.5px;background:#5b6272}
+.scale .pill-item{--y:16px}
+.scale .pill-item label{padding:42px 4px 10px 0;margin-right:10px;line-height:1.36}
+/* 다른 답을 골랐을 때만 나오는 칸 */
+.cond-field{margin-top:18px;padding-left:42px;animation:drop .2s var(--out)}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.cond-field .field-label{font-size:21px;line-height:1.5;letter-spacing:-.035em}
+
+/* 관심 과정: 설명 옆에 영상 */
+.course{display:grid;grid-template-columns:minmax(0,1fr) 292px;grid-template-rows:auto 1fr;column-gap:56px;margin-top:22px}
+.program-guide dt{font-size:22px;font-weight:700;letter-spacing:-.04em;line-height:1.4}
+.program-guide dd{color:#2b303b;margin-top:4px;text-wrap:pretty}
+.program-guide>div+div{margin-top:24px}
+.program-videos{grid-column:2;grid-row:1/3;scroll-margin-top:84px}
+.video-guide-intro{font-size:17px;line-height:1.6;color:#2b303b}
+.video-length-options{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.video-length-button{background:none;border:0;cursor:pointer;font-size:17px;font-weight:600;line-height:28px;padding:9px 0;color:var(--sub);text-decoration:underline #c3c8d2 1.5px;text-underline-offset:6px}
+.video-length-button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration-color:var(--ink);text-decoration-thickness:2.5px}
+.video-status{font-size:17px;font-weight:700;line-height:1.5;margin:6px 0 12px}
+.video-status.ok{position:relative;padding-left:32px;color:var(--pen)}
+.video-status.ok:before{content:"";position:absolute;left:-4px;top:-8px;width:36px;height:36px;background:var(--tk) 0 0/contain no-repeat;animation:draw .24s cubic-bezier(.5,.1,.3,1)}
+@keyframes draw{from{-webkit-clip-path:inset(-9% 109% -9% -9%);clip-path:inset(-9% 109% -9% -9%)}to{-webkit-clip-path:inset(-9%);clip-path:inset(-9%)}}
+.program-videos .field-error{margin:-4px 0 14px}
+.program-video{display:block;width:100%;height:auto;background:#eceef2}
+.video-error{color:var(--red);font-weight:600;font-size:17px;margin-top:10px}
+[hidden]{display:none!important}
+.pick{margin-top:30px;padding-top:20px;border-top:1px solid var(--hair)}
+.pill-group.stack{display:block;margin-top:0}
+
+/* 날짜: 요일대로 두 줄로 서고, 고른 날에 동그라미를 친다 */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.date-pill-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin-top:18px}
+.date-placeholder{grid-column:1/-1;font-size:21px;color:var(--dim);padding:8px 0}
+.date-pill{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:44px 44px;column-gap:16px;padding:4px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;-webkit-user-select:none;user-select:none;font-size:19px;line-height:26px}
+.date-pill-month{grid-area:1/1;justify-self:center;align-self:start;padding-top:14px;font-size:15px;line-height:18px;font-weight:600;color:var(--sub)}
+.date-pill-day{grid-area:1/1/3/2;justify-self:center;align-self:end;padding-bottom:12px;font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.date-pill-dow{grid-area:1/2;align-self:end;font-weight:700;letter-spacing:-.03em}
+.date-pill-status{grid-area:2/2;align-self:start;font-size:17px;color:var(--sub)}
+.date-pill:after{content:"";position:absolute;left:-1px;top:2px;width:94px;height:92px;background:var(--lp) 0 0/100% 100% no-repeat;opacity:0;-webkit-mask-image:conic-gradient(from 26deg,transparent calc(360deg - var(--a)),#000 0);mask-image:conic-gradient(from 26deg,transparent calc(360deg - var(--a)),#000 0);transition:opacity .12s linear,--a 0s .12s;pointer-events:none}
+.date-pill.selected:after{opacity:1;--a:360deg;transition:--a .28s cubic-bezier(.45,.05,.35,1)}
+@media(hover:hover) and (pointer:fine){.date-pill:not(.past,.selected,:active):hover:after{opacity:.17;--a:360deg;transition:opacity .12s linear}}
+.date-pill.past{cursor:not-allowed}
+.date-pill.past>*{color:var(--dim);font-weight:500}
+.date-pill.past .date-pill-day:after{content:"";position:absolute;left:16px;top:54px;width:60px;height:1.5px;background:var(--dim);transform:rotate(-14deg)}
+
+/* 남은 홀딩 횟수: 쓴 칸에 줄을 긋는다 */
+.quota-box{display:none;margin-top:44px;padding-top:28px;border-top:1px solid var(--hair);min-height:232px}
+.quota-box.show{display:block}
+.quota-title{font-size:21px;font-weight:700;letter-spacing:-.035em;line-height:1.4}
+.quota-left{font-size:46px;font-weight:800;letter-spacing:-.055em;line-height:1.3}
+.quota-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.quota-bar span{width:26px;height:26px;border:1.5px solid #5b6272;border-radius:3px;background:#fff}
+.quota-bar span.used{background:var(--ds) 50% 50%/27px 27px no-repeat}
+.quota-line{font-weight:700}
+.quota-sub{color:var(--sub)}
+.quota-box.over .quota-left,.quota-warn{color:var(--redh)}
+.quota-warn{font-size:19px;font-weight:700;margin-top:12px;text-wrap:pretty}
+.quota-ack{margin-top:10px}
+
+/* 동의 */
+.consent-box{margin-top:64px;border-top:1px solid var(--ink)}
+.consent-box summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;line-height:30px;letter-spacing:-.03em;padding:18px 0 14px;touch-action:manipulation}
+.consent-box summary::-webkit-details-marker{display:none}
+.more{font-weight:500;color:var(--sub);text-decoration:underline #b4bac6 1.5px;text-underline-offset:5px;white-space:nowrap}
+.consent-body{font-size:17px;line-height:1.75;color:#2b303b;padding-bottom:14px}
+.consent-check span,.quota-ack span{position:relative;display:block;--y:28px;padding:13px 0 13px 42px;font-size:21px;line-height:30px;letter-spacing:-.035em;font-weight:600}
+.consent-check input,.quota-ack input{left:0;top:15px}
+.quota-ack span{font-size:19px}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* 안내 문구는 빠진 칸 바로 아래에 붙는다 */
+.field-error{display:none;color:var(--redh);font-size:18px;font-weight:700;line-height:1.5;letter-spacing:-.03em;margin-top:12px}
+.bad .field-input{border-bottom-color:var(--red)}
+.bad .ln:after{background:var(--red)}
+.bad .pill-item label:before,.consent-check.bad span:before,.quota-ack.bad span:before{border-color:var(--red)}
+
+/* 단추 */
+.btn-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:56px}
+.btn-next,.success-btn.primary{border:0;border-radius:5px;background:var(--red);color:#fff;font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.3;cursor:pointer;transition:background-color .12s linear,transform .12s var(--out)}
+.btn-next{min-width:296px;min-height:74px;padding:0 32px;margin-left:auto}
+.btn-next:not(:disabled):active,.success-btn.primary:active{transform:scale(.985)}
+.btn-next:disabled{background:#626a79;cursor:default}
+.btn-back,.success-back{border:0;background:none;color:var(--ink);font-size:19px;font-weight:600;line-height:28px;padding:16px 0;cursor:pointer;text-decoration:underline transparent 1.5px;text-underline-offset:6px;transition:text-decoration-color .12s linear}
+
+/* 완료: 더박스가 도장을 찍어 준다 */
+.success-box{display:none;animation:sheet .2s var(--out)}
+.success-tag{position:relative;display:inline-block;margin:14px 0 0 2px;padding:15px 22px 16px;border:5px solid var(--red);border-radius:9px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.6px var(--red);color:var(--red);font-size:39px;line-height:1.1;font-weight:800;letter-spacing:.02em;white-space:nowrap;transform:rotate(-7deg);animation:press .2s .06s cubic-bezier(.5,0,.75,.4) backwards}
+.success-tag:after{content:"";position:absolute;inset:-6px;background:var(--sp) 0 0/100% 100%}
+@keyframes press{from{opacity:0;transform:rotate(-3deg) scale(1.5)}}
+.success-h{font-size:74px;line-height:1.16;letter-spacing:-.062em;font-weight:800;margin-left:-.03em}
+.success-p{font-size:21px;line-height:1.68;letter-spacing:-.028em;margin-top:26px;max-width:32em;text-wrap:pretty}
+.success-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;margin-top:36px}
+.success-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.success-btn.primary{min-height:74px;padding:0 40px}
+.success-btn.sparkle{font-size:20px;font-weight:700;padding:14px 0;text-decoration:underline #14171f 2px;text-underline-offset:7px}
+.success-help{color:var(--sub);margin-top:22px}
+.success-back{display:inline-block;margin-top:34px;text-decoration-color:#b4bac6}
+.photo-disclaimer{font-size:15px;line-height:1.6;color:var(--sub);margin-top:36px;padding-top:18px;border-top:1px solid var(--hair);max-width:46em}
+
+/* 꼬리 */
+footer{display:grid;grid-template-columns:calc(var(--side) + var(--gap)) minmax(0,1fr) auto;column-gap:0;align-items:start;margin:0 var(--pad);padding:26px 0 40px;border-top:1px solid var(--hair);font-size:15px;line-height:1.7;color:var(--sub)}
+.footer-info{text-align:right}
+.footer-info a{display:inline-block;padding:10px 0;margin:-10px 0;text-decoration:underline #b4bac6 1px;text-underline-offset:4px}
+
+@media(max-width:1099px){
+ :root{--side:220px;--gap:48px;--pad:40px}
+ .step-h2{font-size:42px}.field-label{font-size:25px}.course{grid-template-columns:minmax(0,1fr) 250px;column-gap:36px}
+ .scale .pill-item label{padding-right:0}
+}
+@media(max-width:860px){
+ .two,.form-step.active{display:block}
+ .form-step>.step-head{position:static;margin-bottom:40px}
+ .step-sub{max-width:none}
+ .hero-h1{font-size:min(76px,9.9vw);margin-bottom:28px}
+ .hero-tag{margin-bottom:14px;line-height:1.5}
+ .rules-title{margin-bottom:20px;font-size:32px}
+ .stamp-at{margin-bottom:34px}
+ footer{display:block}.foot-line{margin:8px 0}.footer-info{text-align:left}
+}
+@media(max-width:600px){
+ :root{--pad:20px}
+ html{scroll-padding-top:64px}
+ body{font-size:17px}
+ header{height:58px}.header-right{font-size:15px}
+ .prog-label{font-size:15px;line-height:22px;padding:2px 0 8px}
+ .form-hero{padding:32px var(--pad) 44px}
+ .hero-h1{font-size:min(44px,10.6vw);letter-spacing:-.065em;margin-bottom:20px}
+ .hero-en{display:block;font-size:.42em;margin:6px 0 0 .1em}
+ .hero-tag{font-size:16px;margin-bottom:8px}
+ .hero-desc,.booking-note{font-size:18px;line-height:1.66}
+ .rules-wrap{padding:36px var(--pad) 48px}
+ .rules-title{font-size:28px;margin-bottom:16px}
+ .rules-tickets{margin-top:28px}
+ .ticket{flex-wrap:wrap;padding:13px 0 15px;min-height:0}
+ .ticket-count{font-size:21px;width:62px}.ticket-label{width:auto}
+ .bx{order:9;flex:0 0 100%;width:auto;padding-right:calc(100% - var(--n)*16px);background-origin:content-box;background-clip:content-box;height:12px;background-size:16px 12px;margin-top:9px}
+ .form-container{padding:36px var(--pad) 72px}
+ .form-step>.step-head{margin-bottom:32px}
+ .step-tag{font-size:16px}.step-h2{font-size:38px;margin:6px 0 10px -.03em}.step-sub{font-size:16px}
+ .half-row{display:block}.half-row>div+div{margin-top:36px}
+ .field-group+.field-group{margin-top:36px}
+ .field-label{font-size:22px;line-height:1.4}.opt{font-size:16px}
+ .field-hint,.choice-hint{font-size:16px;margin-top:10px}
+ .form-divider{margin:40px 0 36px}
+ .field-input{height:54px;font-size:20px}
+ .field-textarea{--h:42px;font-size:19px}
+ .pill-group{column-gap:44px;margin-top:10px}
+ .pill-group.col2{grid-template-columns:minmax(0,1fr)}
+ .pill-group.col2.short{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px}
+ .pill-item label,.consent-check span,.quota-ack span{font-size:18.5px}
+ .pill-item label{padding-left:40px;padding-right:0}
+ /* 자를 세운다 */
+ .pill-group.scale{display:block;margin-top:12px}
+ .scale:before{left:11.5px;right:auto;top:28px;bottom:28px;width:1.5px;height:auto}
+ .scale .pill-item{--y:28px}.scale .pill-item label{padding:13px 0 13px 40px;margin-right:0;line-height:30px}
+ .cond-field{padding-left:0;margin-top:14px}.cond-field .field-label{font-size:18.5px}
+ .course{display:block;margin-top:14px}
+ .program-guide dt{font-size:19px}.program-guide>div+div{margin-top:18px}
+ .program-videos{margin-top:26px}
+ .video-guide-intro,.video-length-button,.video-status{font-size:16px}
+ .program-video{max-width:270px}
+ .pick{margin-top:26px;padding-top:12px}
+ .date-pill-group{column-gap:0;margin-top:12px}
+ .date-pill{grid-template-columns:78px minmax(0,1fr);grid-template-rows:38px 38px;column-gap:10px;font-size:17.5px}
+ .date-pill-month{padding-top:11px;font-size:14px;line-height:17px}.date-pill-day{font-size:34px;line-height:38px;padding-bottom:10px}
+ .date-pill-status{font-size:16px}
+ .date-pill:after{width:80px;height:80px;top:2px}
+ .date-pill.past .date-pill-day:after{left:12px;top:46px;width:54px}
+ .date-placeholder{font-size:18.5px}
+ .quota-box{margin-top:32px;padding-top:22px;min-height:214px}.quota-title{font-size:19px}.quota-left{font-size:40px}
+ .quota-bar{gap:7px}.quota-bar span{width:24px;height:24px}
+ .quota-warn,.quota-ack span{font-size:17.5px}
+ .consent-box{margin-top:48px}.consent-box summary{font-size:17px;line-height:27px}.consent-body{font-size:16px}
+ .field-error{font-size:17px}
+ .btn-row{margin-top:40px;gap:20px}
+ .btn-next{flex:1;min-width:0;min-height:62px;font-size:19px;padding:0 16px}
+ .btn-back{font-size:18px}
+ .success-tag{font-size:32px;padding:12px 18px 13px;border-width:4.5px;margin-top:10px}
+ .success-h{font-size:46px}.success-p{font-size:18px;margin-top:20px}
+ .success-actions{display:block;margin-top:28px}.success-btn.primary{display:flex;min-height:62px;font-size:19px}.success-btn.sparkle{margin-top:14px;font-size:18px}
+ .success-help{margin-top:12px}
+ footer{padding:22px 0 32px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.pill-item:nth-child(5n+1){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M5.3 21.9Q4.3 22.4 4.8 23.9Q5.3 25.3 6.2 27.1Q7 28.9 8.1 30.2Q9.2 31.4 10.1 32.2Q10.9 33.1 11.3 34.2Q11.7 35.3 13.1 36.4Q14.5 37.5 15.5 36.2Q16.5 34.9 17.3 33.3Q18 31.6 19.7 28.9Q21.4 26.1 23.5 23.1Q25.6 20.1 27.7 17.8Q29.7 15.4 31.8 13.4Q33.8 11.4 35.9 9.8Q37.9 8.2 39.4 7.2Q40.9 6.1 40.5 5.5Q40.2 5 38.5 5.9Q36.9 6.8 34.7 8.2Q32.4 9.7 30.1 11.5Q27.8 13.4 25.5 15.8Q23.1 18.1 20.8 21.1Q18.5 24.2 16.7 27Q14.9 29.8 14.1 31.6Q13.3 33.4 13.5 33.7Q13.8 34 14.3 33.8Q14.8 33.6 14.2 32.4Q13.6 31.2 12.5 30.2Q11.4 29.2 10.4 28.3Q9.4 27.3 8.5 25.8Q7.7 24.2 7 22.9Q6.3 21.5 5.3 21.9Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+2){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M5 23.8Q4.2 24.5 4.8 25.4Q5.4 26.3 6.4 27.4Q7.3 28.6 8.4 29.8Q9.4 31 10.3 32Q11.3 33.1 11.7 34.2Q12.1 35.4 13.5 36.3Q14.8 37.3 15.7 36.1Q16.6 34.9 17.4 33.2Q18.1 31.6 20.2 28.7Q22.3 25.9 24.7 22.8Q27.2 19.7 29.3 17.5Q31.3 15.3 33.3 13.5Q35.3 11.6 37.5 9.8Q39.6 8 41.2 6.6Q42.9 5.3 42.5 4.8Q42.2 4.4 40.4 5.6Q38.7 6.7 36.4 8.4Q34 10.1 31.9 11.8Q29.7 13.5 27.4 15.7Q25.1 17.8 22.5 20.9Q19.9 24 17.7 26.9Q15.5 29.9 14.6 31.7Q13.8 33.6 14 33.9Q14.2 34.2 14.7 34Q15.2 33.7 14.6 32.5Q14 31.2 12.8 30Q11.7 28.8 10.5 27.7Q9.4 26.6 8.4 25.6Q7.4 24.6 6.6 23.8Q5.8 23.1 5 23.8Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+3){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M4.8 25.3Q4.4 26.3 5.1 26.6Q5.8 27 6.6 27.5Q7.5 28.1 8.6 29.4Q9.6 30.7 10.6 32.1Q11.6 33.5 12.1 34.8Q12.5 36 13.9 36.9Q15.3 37.8 16.2 36.6Q17.2 35.4 17.9 33.8Q18.7 32.1 20.4 29.2Q22.1 26.3 24.1 23.2Q26.2 20 28.3 17.6Q30.3 15.2 32.4 13.1Q34.4 11.1 36.4 9.4Q38.4 7.8 39.9 6.7Q41.4 5.5 41.1 5.1Q40.8 4.6 39.1 5.5Q37.5 6.5 35.3 8Q33.1 9.5 30.8 11.4Q28.5 13.4 26.2 15.8Q23.9 18.2 21.6 21.4Q19.4 24.6 17.6 27.5Q15.8 30.5 15 32.3Q14.2 34.1 14.4 34.4Q14.5 34.7 15.1 34.5Q15.7 34.3 15 33.1Q14.4 31.8 13.2 30.3Q12 28.8 10.7 27.4Q9.4 26 8.1 25.3Q6.9 24.6 6 24.5Q5.1 24.3 4.8 25.3Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+4){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M4.2 23.4Q3.5 24.2 4.4 25.1Q5.3 26 6.4 27.1Q7.5 28.2 8.4 29.2Q9.3 30.2 9.9 31.1Q10.6 32 11 33.1Q11.5 34.3 12.8 35.3Q14.2 36.2 15.1 35.1Q16.1 33.9 16.8 32.2Q17.6 30.5 19.5 27.6Q21.4 24.7 23.6 21.5Q25.9 18.4 28 16.2Q30.1 14 32.2 12.2Q34.3 10.3 36.4 8.4Q38.5 6.5 40.1 5.1Q41.7 3.8 41.4 3.3Q41 2.9 39.3 4.1Q37.6 5.3 35.3 7Q33 8.7 30.7 10.5Q28.5 12.2 26.1 14.3Q23.7 16.5 21.3 19.7Q18.8 22.9 16.8 25.9Q14.8 28.9 14 30.7Q13.2 32.5 13.4 32.9Q13.6 33.2 14.1 32.9Q14.6 32.6 14 31.5Q13.4 30.3 12.5 29.2Q11.6 28.1 10.6 27.1Q9.5 26.1 8.3 25.1Q7 24 5.9 23.3Q4.9 22.5 4.2 23.4Z'/%3E%3C/svg%3E")}
+.pill-item:nth-child(5n+5){--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M6 24.1Q5.1 24.7 5.5 25.4Q5.8 26.1 6.5 27.2Q7.2 28.2 8.3 29.6Q9.3 31 10.3 32.4Q11.3 33.7 11.7 35Q12.1 36.2 13.5 37.1Q14.8 38.1 15.8 36.9Q16.7 35.7 17.5 34Q18.2 32.3 20.1 29.2Q22 26.1 24.2 22.7Q26.4 19.3 28.1 16.9Q29.8 14.4 31.4 12.3Q33.1 10.3 34.9 8.6Q36.8 6.8 38.2 5.6Q39.7 4.3 39.3 3.9Q39 3.4 37.4 4.5Q35.8 5.6 33.7 7.3Q31.7 9 29.9 11Q28 12.9 26.1 15.4Q24.2 17.8 21.8 21.1Q19.5 24.4 17.5 27.6Q15.4 30.7 14.6 32.5Q13.8 34.4 14 34.7Q14.2 35 14.7 34.8Q15.3 34.5 14.6 33.3Q14 32.1 12.8 30.6Q11.7 29.2 10.5 27.9Q9.4 26.5 8.7 25.6Q7.9 24.6 7.4 24.1Q6.9 23.5 6 24.1Z'/%3E%3C/svg%3E")}
+:root{--tk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%231f45b5' d='M5 23.8Q4.2 24.5 4.8 25.4Q5.4 26.3 6.4 27.4Q7.3 28.6 8.4 29.8Q9.4 31 10.3 32Q11.3 33.1 11.7 34.2Q12.1 35.4 13.5 36.3Q14.8 37.3 15.7 36.1Q16.6 34.9 17.4 33.2Q18.1 31.6 20.2 28.7Q22.3 25.9 24.7 22.8Q27.2 19.7 29.3 17.5Q31.3 15.3 33.3 13.5Q35.3 11.6 37.5 9.8Q39.6 8 41.2 6.6Q42.9 5.3 42.5 4.8Q42.2 4.4 40.4 5.6Q38.7 6.7 36.4 8.4Q34 10.1 31.9 11.8Q29.7 13.5 27.4 15.7Q25.1 17.8 22.5 20.9Q19.9 24 17.7 26.9Q15.5 29.9 14.6 31.7Q13.8 33.6 14 33.9Q14.2 34.2 14.7 34Q15.2 33.7 14.6 32.5Q14 31.2 12.8 30Q11.7 28.8 10.5 27.7Q9.4 26.6 8.4 25.6Q7.4 24.6 6.6 23.8Q5.8 23.1 5 23.8Z'/%3E%3C/svg%3E");--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 84'%3E%3Cpath fill='%23fff' d='M65.8 12.7L64.8 13.6L63.2 12.7L64.8 11.7zM19.6 35.7L19.4 38.1L17.0 37.3L15.0 35.7L16.7 34.1L18.9 34.4zM62.5 68.6L61.7 69.3L61.2 68.6L61.7 67.8zM86.5 26.4L85.8 27.7L84.9 26.9L84.6 25.8L85.9 25.3zM15.2 43.0L14.8 43.8L13.9 43.4L13.9 42.7L14.9 42.3zM119.0 38.3L116.0 39.7L113.4 38.3L116.0 35.7zM57.8 32.4L57.3 33.4L56.1 33.5L56.0 31.7L57.4 30.6zM17.7 37.7L16.6 38.6L15.2 38.3L14.9 36.8L16.4 37.0zM47.2 19.6L46.8 20.5L45.8 20.3L45.7 19.6L45.7 18.6L47.0 18.8zM175.6 80.0L174.7 81.4L173.7 80.8L173.0 80.0L173.5 79.1L174.6 79.0zM21.0 30.5L20.3 30.9L19.8 30.5L20.3 29.9zM199.3 39.1L198.9 39.9L197.5 39.6L198.1 38.3L199.0 38.5zM110.3 2.3L109.1 3.1L107.8 2.7L107.5 1.6L109.1 1.4zM47.4 68.2L44.6 69.8L42.4 68.2L44.6 66.9zM58.1 21.8L57.0 23.6L54.8 22.9L54.7 21.8L55.3 20.8L56.8 20.1zM170.1 40.3L168.6 42.2L166.5 41.3L166.8 39.6L168.7 39.0zM161.1 81.6L160.6 82.3L159.6 82.0L159.0 80.9L160.4 80.4zM196.9 55.2L196.1 56.3L195.1 55.2L196.1 54.5zM174.9 69.4L174.3 70.1L173.8 69.4L174.3 68.5zM71.8 38.5L71.3 39.5L70.2 39.1L69.7 38.5L70.4 37.3L71.2 37.6zM145.9 46.7L145.6 47.2L144.6 47.3L144.4 46.7L144.6 46.0L145.6 45.8zM89.8 51.5L89.2 52.4L88.1 52.7L87.3 51.5L87.9 50.7L89.3 50.2zM168.5 11.5L168.1 11.8L167.5 11.9L167.4 11.3L168.2 11.0zM29.9 74.2L28.6 74.9L27.4 74.2L28.6 72.8zM81.3 35.4L81.0 36.1L80.0 35.8L80.1 35.0L81.1 34.9zM184.1 19.2L183.7 19.6L183.4 19.2L183.7 18.6zM52.9 12.5L52.2 13.7L51.3 13.8L50.8 12.5L51.3 11.8L52.4 11.8zM53.6 10.2L53.1 10.7L52.6 10.6L52.3 9.8L53.0 9.9zM187.4 52.8L186.4 53.8L185.8 52.8L186.4 51.5zM111.7 15.9L110.2 16.9L109.2 15.9L110.2 14.9zM138.6 82.5L137.5 83.3L136.8 82.5L137.5 82.0zM148.7 21.5L148.2 22.3L147.6 21.5L148.2 20.8zM32.7 37.4L31.8 38.1L30.6 37.8L30.9 37.2L31.7 36.7zM101.3 16.9L100.6 18.1L99.5 16.9L100.6 16.1zM192.5 71.7L191.9 72.4L191.1 72.3L190.9 71.7L191.3 70.9L192.0 71.1zM87.4 58.9L85.8 60.3L85.2 58.9L85.8 57.6zM191.5 54.0L191.2 54.5L190.7 54.0L191.2 53.5zM50.2 22.2L48.9 23.3L48.3 22.2L48.9 21.5zM54.0 61.3L53.1 61.9L52.4 61.3L53.1 60.5zM129.1 6.5L128.7 7.2L128.2 6.8L128.1 6.0L128.8 5.7zM59.2 43.4L58.6 44.1L57.0 44.2L57.7 42.8L58.6 42.1zM90.4 22.6L89.9 23.1L89.2 22.6L89.9 22.0zM23.5 30.7L23.0 31.8L21.8 31.4L21.7 30.1L22.8 29.9zM66.4 28.4L64.9 29.6L64.1 28.4L64.9 27.1zM18.2 77.7L15.7 80.0L13.3 78.6L12.8 76.6L15.9 75.3zM157.5 35.9L157.3 36.3L156.9 36.5L156.5 35.9L156.8 35.4L157.3 35.4zM110.9 14.3L110.4 15.4L109.2 14.8L109.2 13.7L110.2 13.3zM17.3 42.1L15.6 44.5L13.4 43.3L13.6 41.1L15.7 40.3zM74.6 68.0L73.7 68.7L73.0 68.0L73.7 67.4zM194.8 10.6L194.0 11.4L193.1 11.4L192.4 10.6L192.8 9.3L193.9 10.0zM142.9 75.2L142.6 76.4L141.4 76.1L140.9 75.2L141.5 74.6L142.6 74.6zM166.5 58.9L165.5 60.3L163.2 59.7L163.0 57.2L165.8 56.8zM87.9 64.2L87.5 64.6L86.8 64.2L87.5 63.5zM57.9 26.6L55.7 29.4L53.1 26.6L55.7 24.5zM135.9 35.3L134.9 35.8L134.2 35.3L134.9 34.7zM160.3 62.1L159.4 63.5L158.5 62.1L159.4 61.2zM191.1 41.6L190.4 42.4L189.4 41.6L190.4 40.9zM83.8 59.6L83.3 60.1L82.7 59.9L82.6 59.2L83.3 59.0zM65.5 60.9L62.8 62.3L61.2 62.1L60.0 59.6L63.2 59.1zM155.2 25.9L154.3 28.0L152.0 27.0L151.6 24.7L154.5 24.3zM126.1 34.0L125.1 34.8L124.4 34.0L125.1 33.1zM192.6 3.7L191.4 5.2L189.9 5.3L188.6 3.7L189.7 2.8L191.7 2.4zM156.0 66.3L155.5 67.6L154.6 67.0L154.7 65.9L155.7 65.4zM157.8 50.0L156.8 51.3L155.6 50.0L156.8 49.0zM21.9 6.1L21.0 7.6L20.2 6.1L21.0 4.6zM49.7 45.2L47.9 46.7L46.1 46.7L45.2 45.2L46.2 43.8L47.9 42.8zM38.5 5.4L37.7 6.3L36.5 5.4L37.6 4.4zM168.5 76.8L168.3 77.4L167.8 77.0L167.7 76.6L168.3 76.2zM134.8 0.5L133.4 1.7L132.5 2.4L132.0 0.5L131.9 -1.1L134.0 -0.7zM74.7 52.2L74.4 52.6L73.7 52.2L74.4 51.7zM131.8 33.4L130.9 33.9L129.8 34.0L130.0 33.1L130.9 32.5zM130.3 32.8L128.9 33.5L128.2 32.8L128.9 31.6zM26.9 4.3L26.4 5.2L25.6 4.8L25.4 4.3L25.7 3.9L26.3 3.6zM159.5 67.6L158.4 68.3L157.5 67.6L158.4 66.7z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+1){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M73.7 19.7Q74 19.1 68.2 15.3Q62.3 11.4 55 9.7Q47.8 7.9 40.2 9.2Q32.6 10.4 26.1 14.6Q19.6 18.7 15.2 24.8Q10.8 30.9 8.7 38Q6.6 45.1 6.9 52.4Q7.3 59.8 10.3 66.6Q13.3 73.4 18.7 78.6Q24.1 83.9 30.9 86.9Q37.7 90 45.2 91Q52.6 91.9 60.2 90.8Q67.8 89.6 74.8 86Q81.8 82.4 87.1 76.3Q92.3 70.2 94.4 62.5Q96.5 54.8 95.2 47.1Q94 39.4 90.3 32.8Q86.6 26.2 81.3 20.9Q76 15.6 69.2 12Q62.4 8.4 54.7 7.1Q46.9 5.8 46.8 6.3Q46.7 6.7 54.3 8.4Q61.8 10.2 68 14Q74.2 17.9 79.2 23Q84.1 28.1 87.5 34.2Q91 40.4 92.2 47.5Q93.4 54.7 91.5 61.7Q89.6 68.8 84.9 74.5Q80.1 80.2 73.5 83.6Q66.9 87 59.7 88.1Q52.6 89.2 45.5 88.3Q38.5 87.5 32 84.6Q25.6 81.7 20.6 76.7Q15.6 71.8 12.8 65.5Q10.1 59.1 9.8 52.3Q9.5 45.4 11.5 38.8Q13.5 32.2 17.6 26.6Q21.7 21 27.7 17.2Q33.7 13.4 40.7 12.2Q47.7 11 54.5 12.4Q61.4 13.7 67.3 17Q73.3 20.3 73.7 19.7Z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+2){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M68 14.7Q68.2 13.9 61.6 11.7Q54.9 9.5 47.7 9.7Q40.6 10 33.8 12.5Q27.1 15 21.4 19.4Q15.6 23.9 11.6 30Q7.5 36.2 6.1 43.5Q4.7 50.8 6.5 58Q8.2 65.3 12.6 71.1Q17 77 22.8 81.1Q28.7 85.3 35.3 87.8Q42 90.3 49.2 91.1Q56.5 92 64 90.5Q71.5 89 78 84.7Q84.6 80.4 88.8 73.8Q93 67.3 94.3 59.8Q95.7 52.4 94.5 45Q93.3 37.6 90 31Q86.6 24.4 81.2 19.1Q75.7 13.9 68.7 10.9Q61.7 7.9 54.1 7.4Q46.5 7 46.5 7.4Q46.5 7.8 53.9 8.7Q61.2 9.6 67.7 12.8Q74.2 16.1 79.1 21.2Q84.1 26.2 87.2 32.4Q90.3 38.6 91.5 45.5Q92.6 52.3 91.3 59.3Q90.1 66.2 86.3 72.2Q82.4 78.3 76.4 82.3Q70.4 86.3 63.4 87.8Q56.4 89.2 49.5 88.4Q42.6 87.7 36.3 85.3Q29.9 82.9 24.4 79Q18.8 75.1 14.8 69.6Q10.7 64.1 9.1 57.4Q7.5 50.7 8.9 44Q10.2 37.3 14 31.6Q17.8 25.9 23.2 21.8Q28.6 17.7 34.9 15.4Q41.2 13 47.9 12.5Q54.6 12 61.2 13.7Q67.8 15.4 68 14.7Z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+3){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M68.4 15.9Q68.6 15.4 62.1 12.4Q55.7 9.5 48.1 8.8Q40.6 8.1 33.2 10.5Q25.8 13 20.2 18.2Q14.5 23.5 11.6 30.4Q8.7 37.3 8.2 44.4Q7.7 51.5 9.2 58.4Q10.7 65.3 14.2 71.6Q17.7 77.9 23.3 82.9Q28.9 87.9 36.2 90.5Q43.5 93.1 51.3 92.9Q59.1 92.7 66.4 89.9Q73.6 87.1 79.5 82.2Q85.4 77.2 89.4 70.6Q93.3 64 94.4 56.5Q95.5 48.9 93.7 41.5Q91.8 34.1 87.6 27.9Q83.3 21.7 77.4 17Q71.5 12.4 64.3 9.5Q57.1 6.7 49.2 6.2Q41.2 5.8 41.2 6.3Q41.1 6.8 48.9 7.7Q56.6 8.6 63.3 11.7Q70 14.8 75.5 19.3Q81.1 23.8 85.1 29.6Q89.1 35.4 90.9 42.2Q92.7 49 91.7 56.1Q90.6 63.1 87 69.3Q83.4 75.5 77.8 80.1Q72.3 84.8 65.4 87.4Q58.6 90.1 51.3 90.3Q44 90.5 37.2 88Q30.4 85.5 25.2 80.8Q20 76.1 16.8 70.2Q13.6 64.2 12.2 57.8Q10.8 51.3 11.3 44.7Q11.7 38 14.4 31.7Q17.1 25.3 22.3 20.5Q27.4 15.6 34.2 13.3Q41 11 48.1 11.4Q55.2 11.7 61.7 14.1Q68.1 16.5 68.4 15.9Z'/%3E%3C/svg%3E")}
+.date-pill:nth-child(4n+4){--lp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231f45b5' d='M71.9 16.8Q72.1 16 65.7 13.7Q59.2 11.3 52.4 10.9Q45.5 10.4 38.7 11.8Q31.8 13.1 25.4 16.5Q18.9 19.8 14 25.4Q9.1 31 7 38.2Q4.8 45.3 5.8 52.6Q6.8 59.9 10.2 66.3Q13.6 72.6 18.6 77.6Q23.6 82.6 29.9 86.2Q36.1 89.7 43.3 91.2Q50.5 92.8 58 91.8Q65.4 90.8 72.1 87.3Q78.8 83.7 83.8 78.2Q88.9 72.7 91.9 65.9Q95 59.1 95.6 51.5Q96.2 44 93.9 36.7Q91.7 29.4 86.7 23.5Q81.7 17.7 74.9 14.2Q68.2 10.7 60.9 9.5Q53.7 8.3 53.6 8.7Q53.5 9 60.6 10.6Q67.6 12.3 73.8 16Q80 19.7 84.5 25.3Q89 30.8 91.1 37.6Q93.1 44.4 92.5 51.3Q91.9 58.3 89.1 64.6Q86.3 71 81.6 76.2Q76.9 81.3 70.7 84.6Q64.5 88 57.6 88.9Q50.6 89.9 43.9 88.5Q37.1 87.1 31.2 83.8Q25.3 80.5 20.5 75.8Q15.7 71 12.5 65.1Q9.3 59.1 8.4 52.3Q7.5 45.6 9.6 39Q11.6 32.4 16.2 27.3Q20.7 22.1 26.8 19.1Q32.8 16 39.3 14.7Q45.7 13.5 52.3 13.7Q58.8 13.8 65.2 15.7Q71.7 17.5 71.9 16.8Z'/%3E%3C/svg%3E")}
+.quota-bar span:nth-child(3n+1){--ds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath fill='%231f45b5' d='M3.4 25.7Q4 26.2 5.9 24.4Q7.8 22.6 10 20.2Q12.1 17.9 13.8 16.1Q15.4 14.4 17 12.7Q18.7 11.1 20.7 9.2Q22.7 7.2 24.3 5.7Q25.9 4.1 25.3 3.5Q24.7 2.9 23.1 4.4Q21.5 5.9 19.4 7.8Q17.3 9.7 15.6 11.3Q14 12.9 12.2 14.6Q10.5 16.3 8.3 18.7Q6.1 21 4.5 23.1Q2.9 25.2 3.4 25.7Z'/%3E%3C/svg%3E")}
+.quota-bar span:nth-child(3n+2){--ds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath fill='%231f45b5' d='M4.2 25.5Q4.7 26 6.5 24.6Q8.2 23.1 10.2 21.1Q12.1 19 13.9 17.2Q15.6 15.5 17.3 13.6Q19 11.8 20.7 9.5Q22.3 7.1 23.5 5.3Q24.7 3.4 24.1 2.9Q23.4 2.5 22.1 4.3Q20.9 6.1 19.2 8.3Q17.5 10.6 15.9 12.3Q14.2 14 12.4 15.7Q10.6 17.4 8.5 19.4Q6.5 21.5 5.1 23.2Q3.7 25 4.2 25.5Z'/%3E%3C/svg%3E")}
+.quota-bar span:nth-child(3n+3){--ds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath fill='%231f45b5' d='M3.6 25.9Q4.1 26.4 5.8 24.8Q7.5 23.1 9.4 20.8Q11.4 18.6 13 16.6Q14.7 14.6 16.4 12.7Q18.2 10.8 20.5 8.6Q22.8 6.5 24.7 4.8Q26.5 3.1 26 2.5Q25.5 1.9 23.5 3.5Q21.6 5.1 19.2 7.3Q16.8 9.4 15 11.3Q13.2 13.2 11.4 15.2Q9.7 17.1 7.7 19.3Q5.7 21.6 4.4 23.5Q3 25.4 3.6 25.9Z'/%3E%3C/svg%3E")}
   </style>
 <!-- Microsoft Clarity: THEBOX homepage -->
 <script type="text/javascript">
@@ -1210,343 +337,371 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zmpojaa1xx");
 </script>
+  <script src="./assets/video-guide.js?v=9ae6f5b" defer></script>
+<style>/* 상담 신청서 PC 모양 (2026-12-27): 단계마다 왼쪽 바탕색, 노란 눈금자, 말풍선. 질문과 보내는 답은 그대로 */
+@property --pane{syntax:'<color>';inherits:true;initial-value:#d9ccf5}
+@property --pink{syntax:'<color>';inherits:true;initial-value:#14171f}
+.rul,.bub{display:none}
+@media(min-width:861px){
+body.ask{--pane:#d9ccf5;--pink:#14171f;--pw:calc(var(--pad) + var(--side) + 40px);transition:--pane .32s linear,--pink .2s linear}
+body.ask[data-step="2"]{--pane:#ffd35c}body.ask[data-step="3"]{--pane:#233f6c;--pink:#fff}body.ask[data-step="4"]{--pane:#14171f;--pink:#fff}body.ask[data-step="done"]{--pane:#d9ccf5}
+.ask header{border-bottom:1px solid var(--hair)}
+.ask .progress-wrap,.ask main{background:linear-gradient(90deg,var(--pane) 0 var(--pw),#fff 0)}
+.ask .progress-wrap{display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gap);align-items:center;height:56px}
+.ask[data-step="done"] .progress-wrap{display:none}
+.ask .prog-label{padding:0;color:var(--pink)}.ask .prog-steps{height:4px;gap:6px;background:none}.ask .prog-step{background:#dfe2e8}.ask .prog-step:after{transition-duration:.32s}
+.ask .form-container{padding-top:44px}.ask .form-container:before{display:none}
+/* 첫 장: 제목도 왼쪽 자리에 */
+.ask[data-step="1"] .form-hero{display:grid;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gap);padding:44px var(--pad) 0;align-items:start}
+.ask.ask .hero-h1{grid-column:1;margin:0;line-height:1.16;width:min-content;word-break:keep-all}
+.ask .form-hero .two{grid-column:2;display:block;padding:10px 0 44px;border-bottom:1px solid var(--ink)}.ask .hero-tag{margin-bottom:10px}
+.ask .step-tag,.ask .step-h2,.ask .step-sub{color:var(--pink)}.ask .step-head{top:100px}
+.ask .success-tag{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.6px var(--red);background:#fff}.ask .success-tag:after{opacity:0}
+/* 영어 수준: 왼쪽 색에서 나와 화면 오른쪽 끝까지 가는 자 */
+.ask .pill-group.scale{--n:5;grid-template-columns:repeat(5,1fr);margin-top:38px;height:148px;touch-action:pan-y}.ask .scale:before{display:none}
+.ask .rul{display:block;position:absolute;left:calc(40px - var(--gap));right:calc(-1*var(--pad));top:22px;height:104px;background:linear-gradient(#f1f4f7,#e4e9ee);box-shadow:inset 0 1px 0 #aab3bf,inset 0 2px 0 #fff,inset 0 -1px 0 #c3cbd5,0 14px 16px -14px rgba(20,30,50,.45);cursor:pointer}
+.ask .rul svg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}.ask .rul path{fill:none;stroke:#39414f;stroke-width:1}.ask .rul .t2{stroke:#14171f;stroke-width:3}
+.ask .scale .pill-item{z-index:1;margin-top:22px;height:104px}
+.ask.ask .scale .pill-item label{height:104px;margin:0;padding:50px 21px 0;text-align:center;line-height:22px;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
+.ask .scale .pill-item label:before,.ask .scale .pill-item label:after{display:none}
+.ask .scale .pill-item.at label{font-weight:800}
+.ask .kn{position:absolute;z-index:2;left:0;top:4px;width:108px;height:140px;margin-left:-54px;border-radius:6px;mix-blend-mode:multiply;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(90deg,#f7c61c,#ffe04c 9%,#ffea82 50%,#ffe04c 91%,#f3bf10);box-shadow:inset 0 0 0 1px #dfae08,0 12px 14px -9px rgba(90,70,0,.6);transition:transform .38s cubic-bezier(.3,1.35,.5,1),box-shadow .16s linear}
+.ask .kn i{position:absolute;left:50%;top:0;height:50px;width:3px;margin-left:-1.5px;background:var(--red)}
+.ask .kn:before{content:"";position:absolute;left:50%;bottom:7px;width:26px;height:10px;margin-left:-13px;background:repeating-linear-gradient(90deg,#8d6a00 0 2px,transparent 2px 6px)}
+.ask .kn.g{cursor:grabbing;transition:box-shadow .16s linear;box-shadow:inset 0 0 0 1px #c99a00,0 20px 22px -10px rgba(90,70,0,.62)}
+.ask .kn.idle{animation:nudge 1.9s cubic-bezier(.4,0,.2,1) infinite}@keyframes nudge{0%,45%,100%{translate:0}65%{translate:26px}80%{translate:0}}
+.ask .bad .rul{box-shadow:inset 0 0 0 2px var(--red)}
+/* 어려운 점: 왼쪽에서 고르면 오른쪽 말풍선이 그대로 겪는다 */
+.ask .dif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:32px;align-items:center;margin-top:14px}
+.ask .dif .pill-group.col2{grid-template-columns:1fr;margin-top:0}
+.ask .bub{display:flex;flex-direction:column;gap:16px;justify-content:center;min-height:300px;overflow:hidden}
+.ask .bub p{position:relative;width:fit-content;max-width:100%;padding:20px 26px;border-radius:22px;font-size:28px;line-height:1.35;letter-spacing:-.03em;font-weight:700;min-height:78px;white-space:nowrap}
+.ask .bub .yo{align-self:flex-start;background:#eceff3;border-bottom-left-radius:4px;color:#39414f}
+.ask .bub .me{align-self:flex-end;background:#d9ccf5;border-bottom-right-radius:4px;min-width:150px;transform-origin:100% 100%}
+.ask .bub p.in{animation:pop .22s var(--out)}@keyframes pop{from{opacity:0;transform:scale(.86) translateY(10px)}}
+.ask .bub .ct{display:inline-block;width:3px;height:1.05em;margin-left:3px;vertical-align:-.17em;background:#5a3fb0;animation:ct .7s steps(1) infinite}@keyframes ct{50%{opacity:0}}
+.ask .bub .d3{display:inline-flex;gap:9px;align-items:center;height:38px}.ask .bub .d3 b{width:11px;height:11px;border-radius:50%;background:currentColor;animation:d3 .9s infinite}.ask .bub .d3 b:nth-child(2){animation-delay:.14s}.ask .bub .d3 b:nth-child(3){animation-delay:.28s}@keyframes d3{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-7px);opacity:1}}
+.ask .bub .gap{display:inline-block;width:3.6em;border-bottom:4px solid var(--red);animation:ct 1s steps(1) infinite}
+.ask .bub .fz{display:inline-block;filter:blur(7px);transition:filter .3s}
+.ask .bub .sw{display:inline-block;min-width:1.9em;text-align:center;color:var(--red)}
+.ask .bub .sm{transition:transform .5s var(--out),opacity .5s}.ask .bub .sm.go{transform:scale(.55);opacity:.45}
+.ask .bub .w{display:inline-block;animation:pop .2s var(--out)}
+}
+@media(min-width:861px) and (max-width:1099px){.ask.ask .scale .pill-item label{padding:50px 8px 0}body.ask{--pw:calc(var(--pad) + var(--side) + 20px)}.ask .rul{left:calc(20px - var(--gap))}.ask .bub p{font-size:20px;min-height:66px;padding:18px 20px}.ask .kn{width:96px;margin-left:-48px}.ask .step-h2{letter-spacing:-.06em}}
+</style>
+<style>/* PC: the six letter sizes of the other pages */
+@media(min-width:861px){
+html body{font-size:17px}
+html body .hero-h1,html body .success-h{font-size:60px}
+html body .step-h2,html body .rules-title,html body .quota-left{font-size:44px}
+html body .date-pill-day,html body .success-tag{font-size:28px}
+html body .hero-en,html body .field-label,html body .cond-field .field-label,html body .field-input,html body .field-textarea,html body .ticket-count,html body .program-guide dt,html body .quota-title,html body .logo,html body .footer-logo{font-size:20px}
+html body .hero-desc,html body .booking-note,html body .step-sub,html body .opt,html body .field-hint,html body .choice-hint,html body .pill-item label,html body .video-guide-intro,html body .video-length-button,html body .video-status,html body .video-error,html body .date-placeholder,html body .date-pill,html body .date-pill-status,html body .quota-warn,html body .consent-box summary,html body .consent-body,html body .consent-check span,html body .quota-ack span,html body .field-error,html body .btn-next,html body .success-btn.primary,html body .success-btn.sparkle,html body .btn-back,html body .success-back,html body .success-p{font-size:17px}
+html body .header-right,html body .prog-label,html body .step-tag,html body .date-pill-month,html body .photo-disclaimer,html body footer{font-size:14px}
+html body .hero-h1{line-height:1.2;letter-spacing:-.045em;margin-bottom:36px}html body .step-h2,html body .rules-title{line-height:1.25;letter-spacing:-.045em}html body .btn-next{min-width:220px;min-height:60px}}</style>
+<style data-phone>
+/* 상담 신청서 휴대폰 모양: 단계마다 위쪽 색 띠, 눕힌 노란 눈금자, 고르는 칸 위에 말풍선 (PC는 ask.css) */
+@media(max-width:860px){
+:root{--pad:22px}
+html body.ask{--pane:#d9ccf5;--pink:#14171f;font-size:16px;transition:--pane .32s linear,--pink .2s linear}
+body.ask[data-step="2"]{--pane:#ffd35c}body.ask[data-step="3"]{--pane:#233f6c;--pink:#fff}body.ask[data-step="4"]{--pane:#14171f;--pink:#fff}
+.ask header{height:56px}.ask .header-right{font-size:13px}
+.ask .progress-wrap{background:var(--pane);padding-top:10px;padding-bottom:12px}.ask[data-step="done"] .progress-wrap{display:none}
+.ask .prog-label{font-size:13px;line-height:20px;padding:0 0 6px;color:var(--pink)}
+.ask .prog-steps{height:4px;gap:6px;background:none}.ask .prog-step{background:color-mix(in srgb,var(--pink) 22%,transparent)}.ask .prog-step:after{background:var(--pink)}
+.ask .form-hero{background:var(--pane);padding:26px var(--pad) 34px}.ask .form-container{padding:0 var(--pad) 64px}.ask .form-container:before{display:none}
+html .ask .hero-h1{font-size:34px;line-height:1.24;letter-spacing:-.035em;margin:0 0 18px}.ask .hero-tag{font-size:18px;margin-bottom:6px}.ask .hero-desc,.ask .booking-note{font-size:16px;line-height:1.65;letter-spacing:-.01em}.ask .booking-note{margin-top:12px}.ask .hero-desc{color:#2b2440}
+.ask .form-step>.step-head{margin:0 calc(-1*var(--pad)) 34px;padding:18px var(--pad) 30px;background:var(--pane)}
+.ask #step-1>.step-head{background:none;padding-top:32px;padding-bottom:0;margin-bottom:28px}
+.ask .step-tag,.ask .step-h2,.ask .step-sub{color:var(--pink)}.ask #step-1 .step-sub{color:var(--sub)}
+.ask .step-tag{font-size:13px}.ask .step-h2,.ask .success-h{font-size:28px;line-height:1.32;letter-spacing:-.035em}.ask .step-h2{margin:8px 0}.ask .step-sub,.ask .success-p{font-size:16px;line-height:1.6}
+.ask .field-label{font-size:18px;line-height:1.5;letter-spacing:-.02em}.ask .opt,.ask .field-hint,.ask .choice-hint{font-size:13px}.ask .field-hint,.ask .choice-hint{margin-top:6px}
+.ask .field-input,.ask .field-textarea{font-size:18px}.ask .pill-item label,.ask .consent-check span,.ask .cond-field .field-label,.ask .consent-box summary,.ask .consent-body,.ask .field-error,.ask .btn-back,.ask .btn-next,.ask .success-btn,.ask .success-back,.ask .program-guide dd,.ask .video-guide-intro,.ask .video-status,.ask .video-error,.ask .more{font-size:16px!important}
+.ask .program-guide dt{font-size:18px}.ask .video-length-button{font-size:13px}.ask .photo-disclaimer,.ask footer,.ask footer :is(span,a,p,div):not(.footer-logo,.footer-logo *){font-size:13px}.ask .logo,.ask .footer-logo{font-size:18px}
+.ask .pill-item label{padding-top:9px;padding-bottom:9px}.ask .pill-item{--y:24px}
+.ask .btn-next{min-height:56px;font-weight:700}.ask .success-tag{font-size:21px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.6px var(--red);background:#fff}
+.ask[data-step="done"] .form-container{padding-top:36px}
+/* 눈금자: 화면 왼쪽 끝에서 오른쪽 끝까지 */
+.ask .pill-group.scale{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin:20px calc(-1*var(--pad) + 6px) 0;height:142px;touch-action:pan-y}.ask .scale:before{display:none}
+.ask .rul{display:block;position:absolute;left:calc(40px - var(--gap));right:calc(-1*var(--pad));top:22px;height:104px;background:linear-gradient(#f1f4f7,#e4e9ee);box-shadow:inset 0 1px 0 #aab3bf,inset 0 2px 0 #fff,inset 0 -1px 0 #c3cbd5,0 14px 16px -14px rgba(20,30,50,.45);cursor:pointer}
+.ask .rul svg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}.ask .rul path{fill:none;stroke:#39414f;stroke-width:1}.ask .rul .t2{stroke:#14171f;stroke-width:3}
+.ask .kn{position:absolute;z-index:2;left:0;top:4px;width:108px;height:140px;margin-left:-54px;border-radius:6px;mix-blend-mode:multiply;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(90deg,#f7c61c,#ffe04c 9%,#ffea82 50%,#ffe04c 91%,#f3bf10);box-shadow:inset 0 0 0 1px #dfae08,0 12px 14px -9px rgba(90,70,0,.6);transition:transform .38s cubic-bezier(.3,1.35,.5,1),box-shadow .16s linear}
+.ask .kn i{position:absolute;left:50%;top:0;height:50px;width:3px;margin-left:-1.5px;background:var(--red)}
+.ask .kn:before{content:"";position:absolute;left:50%;bottom:7px;width:26px;height:10px;margin-left:-13px;background:repeating-linear-gradient(90deg,#8d6a00 0 2px,transparent 2px 6px)}
+.ask .kn.g{cursor:grabbing;transition:box-shadow .16s linear;box-shadow:inset 0 0 0 1px #c99a00,0 20px 22px -10px rgba(90,70,0,.62)}
+.ask .kn.idle{animation:nudge 1.9s cubic-bezier(.4,0,.2,1) infinite}@keyframes nudge{0%,45%,100%{translate:0}65%{translate:26px}80%{translate:0}}
+.ask .bad .rul{box-shadow:inset 0 0 0 2px var(--red)}
+.ask .rul{left:-6px;right:-6px;top:20px;height:102px}
+.ask .scale .pill-item{z-index:1;margin-top:20px;height:102px;--y:0px}
+.ask.ask.ask .scale .pill-item label{height:102px;margin:0;padding:47px 0 0;text-align:center;font-size:13px!important;line-height:17px;letter-spacing:-.04em;font-weight:600}
+.ask .scale .pill-item label:before,.ask .scale .pill-item label:after{display:none}.ask .scale .pill-item.at label{font-weight:800}
+.ask .kn{top:4px;width:66px;height:134px;margin-left:-33px}.ask .kn i{height:44px}
+/* 어려운 점: 왼쪽에서 고르면 오른쪽 말풍선이 그대로 겪는다 */
+.ask .dif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:32px;align-items:center;margin-top:14px}
+.ask .dif .pill-group.col2{grid-template-columns:1fr;margin-top:0}
+.ask .bub{display:flex;flex-direction:column;gap:16px;justify-content:center;min-height:300px;overflow:hidden}
+.ask .bub p{position:relative;width:fit-content;max-width:100%;padding:20px 26px;border-radius:22px;font-size:28px;line-height:1.35;letter-spacing:-.03em;font-weight:700;min-height:78px;white-space:nowrap}
+.ask .bub .yo{align-self:flex-start;background:#eceff3;border-bottom-left-radius:4px;color:#39414f}
+.ask .bub .me{align-self:flex-end;background:#d9ccf5;border-bottom-right-radius:4px;min-width:150px;transform-origin:100% 100%}
+.ask .bub p.in{animation:pop .22s var(--out)}@keyframes pop{from{opacity:0;transform:scale(.86) translateY(10px)}}
+.ask .bub .ct{display:inline-block;width:3px;height:1.05em;margin-left:3px;vertical-align:-.17em;background:#5a3fb0;animation:ct .7s steps(1) infinite}@keyframes ct{50%{opacity:0}}
+.ask .bub .d3{display:inline-flex;gap:9px;align-items:center;height:38px}.ask .bub .d3 b{width:11px;height:11px;border-radius:50%;background:currentColor;animation:d3 .9s infinite}.ask .bub .d3 b:nth-child(2){animation-delay:.14s}.ask .bub .d3 b:nth-child(3){animation-delay:.28s}@keyframes d3{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-7px);opacity:1}}
+.ask .bub .gap{display:inline-block;width:3.6em;border-bottom:4px solid var(--red);animation:ct 1s steps(1) infinite}
+.ask .bub .fz{display:inline-block;filter:blur(7px);transition:filter .3s}
+.ask .bub .sw{display:inline-block;min-width:1.9em;text-align:center;color:var(--red)}
+.ask .bub .sm{transition:transform .5s var(--out),opacity .5s}.ask .bub .sm.go{transform:scale(.55);opacity:.45}
+.ask .bub .w{display:inline-block;animation:pop .2s var(--out)}
+
+.ask .dif{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:12px}.ask .bub{order:-1;min-height:152px;gap:10px;justify-content:center;background:#f5f5f5;margin:0 calc(-1*var(--pad));padding:18px var(--pad)}
+.ask .bub p{font-size:21px;min-height:0;padding:12px 18px;border-radius:18px}.ask .bub .yo{background:#fff}.ask .bub .me{min-width:110px}.ask .bub .d3{height:28px}.ask .bub .gap{width:3em}
+}
+</style>
 </head>
+<body class="ask">
 
-<body>
+<header>
+  <a href="https://busanthebox-coder.github.io/thebox/intro/" class="logo" lang="en"><span class="logo-the">THE</span><span class="logo-box">BOX</span></a>
+  <div class="header-right" id="header-right-text">한국인 멤버 사전 상담지</div>
+</header>
 
-  <!-- TOPBAR -->
-  <div class="topbar">
-    <div class="topbar-track">
-      <span>더박스 상담 신청</span><span class="dot">·</span>
-      <span>ENGLISH ACADEMY</span><span class="dot">·</span>
-      <span>TheBox Busan</span><span class="dot">·</span>
-      <span>Korean Community</span><span class="dot">·</span>
-      <span>더박스 상담 신청</span><span class="dot">·</span>
-      <span>ENGLISH ACADEMY</span><span class="dot">·</span>
-      <span>TheBox Busan</span><span class="dot">·</span>
-      <span>Korean Community</span><span class="dot">·</span>
-      <span>더박스 상담 신청</span><span class="dot">·</span>
-      <span>ENGLISH ACADEMY</span><span class="dot">·</span>
-      <span>TheBox Busan</span><span class="dot">·</span>
-      <span>Korean Community</span><span class="dot">·</span>
-      <span>더박스 상담 신청</span><span class="dot">·</span>
-      <span>ENGLISH ACADEMY</span><span class="dot">·</span>
-      <span>TheBox Busan</span><span class="dot">·</span>
-      <span>Korean Community</span><span class="dot">·</span>
-    </div>
-  </div>
+<!-- 진행: 네 칸이 이어진 선 하나. 위 코드의 goStep 이 active / done 만 붙인다 -->
+<div class="progress-wrap" id="progress-wrap">
+  <div class="prog-label" id="prog-label" lang="en">Step 1 / 4</div>
+  <div class="prog-steps" aria-hidden="true"><i class="prog-step active" id="ps-1"></i><i class="prog-sep" id="sep-1"></i><i class="prog-step" id="ps-2"></i><i class="prog-sep" id="sep-2"></i><i class="prog-step" id="ps-3"></i><i class="prog-sep" id="sep-3"></i><i class="prog-step" id="ps-4"></i></div>
+</div>
 
-  <!-- HEADER -->
-  <header>
-    <a href="https://busanthebox-coder.github.io/thebox/intro/" class="logo" target="_blank" rel="noopener">
-      <div class="logo-badge">📦</div>
-      <span class="logo-the">THE</span><span class="logo-box">BOX</span>
-    </a>
-    <div class="header-right" id="header-right-text">한국인 멤버 사전 상담지</div>
-  </header>
-
-  <!-- HERO -->
+<main>
   <section class="form-hero">
-    <div class="hero-inner">
-      <div class="hero-tag"><span class="hero-dot"></span> 사전 상담 설문</div>
-      <h1 class="hero-h1">더박스 사전 <span class="red">상담지</span></h1>
-      <p class="hero-desc">
-        원활한 상담과 <strong>반 배정</strong>을 위해 기본 정보, 영어 학습 배경,
-        가능한 시간대를 알려주세요.
-      </p>
-      <p class="booking-note">
-        <strong>상담지 작성만으로 예약이 완료되지는 않아요.</strong><br>
-        아직 예약 전이라면 작성 후 네이버에서 상담을 예약해 주세요.
-      </p>
+    <h1 class="hero-h1">더박스 사전 상담지</h1>
+    <div class="two">
+      <p class="hero-tag">사전 상담 설문</p>
+      <div>
+        <p class="hero-desc">원활한 상담과 <strong>반 배정</strong>을 위해 기본 정보, 영어 학습 배경, 가능한 시간대를 알려주세요.</p>
+        <p class="booking-note"><strong class="hl">상담지 작성만으로 예약이 완료되지는 않아요.</strong><br>아직 예약 전이라면 작성 후 네이버에서 상담을 예약해 주세요.</p>
+      </div>
     </div>
   </section>
 
-  <!-- PROGRESS -->
-  <div class="progress-wrap" id="progress-wrap">
-    <div class="progress-inner">
-      <div class="prog-steps">
-        <div class="prog-step active" id="ps-1">
-          <div class="prog-step-num">1</div>
-        </div>
-        <div class="prog-sep" id="sep-1"></div>
-        <div class="prog-step" id="ps-2">
-          <div class="prog-step-num">2</div>
-        </div>
-        <div class="prog-sep" id="sep-2"></div>
-        <div class="prog-step" id="ps-3">
-          <div class="prog-step-num">3</div>
-        </div>
-        <div class="prog-sep" id="sep-3"></div>
-        <div class="prog-step" id="ps-4">
-          <div class="prog-step-num">4</div>
-        </div>
-      </div>
-      <div class="prog-label" id="prog-label">Step 1 / 4</div>
-    </div>
-  </div>
-
-  <!-- FORM CONTAINER -->
   <div class="form-container" data-clarity-mask="true">
 
-    <!-- ═══ STEP 1: 기본 정보 ═══ -->
+    <!-- 1 기본 정보 -->
     <div class="form-step active" id="step-1">
       <div class="step-head">
-        <div class="step-tag">Step 1 — 기본 정보</div>
-        <h2 class="step-h2"><span class="red">반가워요!</span></h2>
-        <p class="step-sub"><span style="color:var(--red)">*</span> 표시는 필수 항목입니다.</p>
+        <p class="step-tag"><span lang="en">Step 1</span> — 기본 정보</p>
+        <h2 class="step-h2" tabindex="-1">반가워요!</h2>
+        <p class="step-sub"><span class="req">*</span> 표시는 필수 항목입니다.</p>
       </div>
       <div class="form-card">
         <div class="field-group half-row">
           <div>
-            <label class="field-label" for="s1-name">이름<span class="req">*</span></label>
-            <input class="field-input" id="s1-name" type="text" autocomplete="name" placeholder="예시: 김하나">
+            <label class="field-label" for="s1-name">이름<span class="req" aria-hidden="true">*</span></label>
+            <span class="ln"><input class="field-input" id="s1-name" type="text" autocomplete="name" placeholder="예시: 김하나" aria-required="true"></span>
           </div>
           <div>
-            <label class="field-label" for="s1-birth">생년월일<span class="req">*</span></label>
-            <input class="field-input" id="s1-birth" type="text" inputmode="numeric" autocomplete="bday" placeholder="예시: 2003.03.30">
+            <label class="field-label" for="s1-birth">생년월일<span class="req" aria-hidden="true">*</span></label>
+            <span class="ln"><input class="field-input" id="s1-birth" type="text" inputmode="numeric" autocomplete="bday" placeholder="예시: 2003.03.30" aria-required="true"></span>
           </div>
         </div>
         <div class="field-group">
-          <label class="field-label" for="s1-contact">연락처<span class="req">*</span></label>
-          <input class="field-input" id="s1-contact" type="tel" inputmode="numeric" autocomplete="tel" placeholder="예시: 010-1234-1234">
+          <label class="field-label" for="s1-contact">연락처<span class="req" aria-hidden="true">*</span></label>
+          <span class="ln"><input class="field-input" id="s1-contact" type="tel" inputmode="numeric" autocomplete="tel" placeholder="예시: 010-1234-1234" aria-required="true"></span>
         </div>
         <div class="field-group">
-          <label class="field-label" for="s1-region">거주지역<span class="req">*</span></label>
-          <input class="field-input" id="s1-region" type="text" autocomplete="address-level2" placeholder="예시: 전포동 / 연산동 / 우동">
-          <p class="field-hint">동까지만 작성 부탁드립니다.</p>
+          <label class="field-label" for="s1-region">거주지역<span class="req" aria-hidden="true">*</span></label>
+          <span class="ln"><input class="field-input" id="s1-region" type="text" autocomplete="address-level2" placeholder="예시: 전포동 / 연산동 / 우동" aria-required="true" aria-describedby="hint-region"></span>
+          <p class="field-hint" id="hint-region">동까지만 작성 부탁드립니다.</p>
         </div>
         <hr class="form-divider">
         <div class="field-group">
-          <label class="field-label">보유한 어학 성적이 있나요?<span class="req">*</span></label>
-          <div class="pill-group">
-            <div class="pill-item"><input type="radio" id="score-yes" name="score" value="예"><label
-                for="score-yes"><span class="pill-emoji">📄</span> 예</label></div>
-            <div class="pill-item"><input type="radio" id="score-no" name="score" value="아니요"><label
-                for="score-no"><span class="pill-emoji">🙅</span> 아니요</label></div>
+          <p class="field-label" id="q-score">보유한 어학 성적이 있나요?<span class="req" aria-hidden="true">*</span></p>
+          <div class="pill-group" role="radiogroup" aria-labelledby="q-score" aria-required="true">
+            <div class="pill-item"><input type="radio" id="score-yes" name="score" value="예"><label for="score-yes">예</label></div>
+            <div class="pill-item"><input type="radio" id="score-no" name="score" value="아니요"><label for="score-no">아니요</label></div>
           </div>
           <div class="cond-field" id="score-detail-wrap" style="display:none">
             <label class="field-label" for="s1-score-detail">어학 성적이 있다면 적어주세요.</label>
-            <input class="field-input" id="s1-score-detail" type="text" placeholder="예: TOEIC 750, OPIC IH 등">
+            <span class="ln"><input class="field-input" id="s1-score-detail" type="text" placeholder="예: TOEIC 750, OPIC IH 등"></span>
           </div>
         </div>
       </div>
-      <div id="err-1" class="field-error">⚠️ 필수 항목을 모두 입력해주세요.</div>
+      <div id="err-1" class="field-error" role="alert">필수 항목을 모두 입력해주세요.</div>
       <div class="btn-row">
-        <button class="btn-next" onclick="nextStep(1)">다음 단계 →</button>
+        <button type="button" class="btn-next" onclick="nextStep(1)">다음 단계 →</button>
       </div>
     </div>
 
-    <!-- ═══ STEP 2: 배경 정보 ═══ -->
+    <!-- 2 배경 정보 -->
     <div class="form-step" id="step-2">
       <div class="step-head">
-        <div class="step-tag">Step 2 — 배경 정보</div>
-        <h2 class="step-h2">어떻게<br><span class="red">오셨나요?</span></h2>
+        <p class="step-tag"><span lang="en">Step 2</span> — 배경 정보</p>
+        <h2 class="step-h2" tabindex="-1">어떻게<br>오셨나요?</h2>
         <p class="step-sub">더박스를 알게 된 경로와 해외 경험을 알려주세요.</p>
       </div>
       <div class="form-card">
         <div class="field-group">
-          <label class="field-label">더박스를 어떻게 알게 되셨나요?<span class="req">*</span> <span class="opt">(복수 가능)</span></label>
-          <div class="pill-group col2">
-            <div class="pill-item"><input type="checkbox" id="src-insta" name="source" value="인스타그램"><label
-                for="src-insta"><span class="pill-emoji">📸</span> 인스타그램</label></div>
-            <div class="pill-item"><input type="checkbox" id="src-naver" name="source" value="네이버"><label
-                for="src-naver"><span class="pill-emoji">🔍</span> 네이버</label></div>
-            <div class="pill-item"><input type="checkbox" id="src-friend" name="source" value="지인소개"><label
-                for="src-friend"><span class="pill-emoji">🤝</span> 지인소개</label></div>
-            <div class="pill-item"><input type="checkbox" id="src-walk" name="source" value="지나가다 보고"><label
-                for="src-walk"><span class="pill-emoji">🚶</span> 지나가다 보고</label></div>
-            <div class="pill-item"><input type="checkbox" id="src-member" name="source" value="기존 회원 추천"><label
-                for="src-member"><span class="pill-emoji">⭐</span> 기존 회원 추천</label></div>
-            <div class="pill-item"><input type="checkbox" id="src-other" name="source" value="기타"><label
-                for="src-other"><span class="pill-emoji">💬</span> 기타</label></div>
+          <p class="field-label" id="q-source">더박스를 어떻게 알게 되셨나요?<span class="req">*</span> <span class="opt">(복수 가능)</span></p>
+          <div class="pill-group col2 short" role="group" aria-labelledby="q-source">
+            <div class="pill-item"><input type="checkbox" id="src-insta" name="source" value="인스타그램"><label for="src-insta">인스타그램</label></div>
+            <div class="pill-item"><input type="checkbox" id="src-naver" name="source" value="네이버"><label for="src-naver">네이버</label></div>
+            <div class="pill-item"><input type="checkbox" id="src-friend" name="source" value="지인소개"><label for="src-friend">지인소개</label></div>
+            <div class="pill-item"><input type="checkbox" id="src-walk" name="source" value="지나가다 보고"><label for="src-walk">지나가다 보고</label></div>
+            <div class="pill-item"><input type="checkbox" id="src-member" name="source" value="기존 회원 추천"><label for="src-member">기존 회원 추천</label></div>
+            <div class="pill-item"><input type="checkbox" id="src-other" name="source" value="기타"><label for="src-other">기타</label></div>
           </div>
           <div class="cond-field" id="src-other-wrap" style="display:none">
-            <input class="field-input" id="s2-source-other" type="text" placeholder="기타 경로를 입력해주세요">
+            <span class="ln"><input class="field-input" id="s2-source-other" type="text" placeholder="기타 경로를 입력해주세요" aria-label="기타 경로"></span>
           </div>
         </div>
         <hr class="form-divider">
         <div class="field-group">
-          <label class="field-label">해외 거주 또는 영어 노출 경험이 있나요?<span class="req">*</span></label>
-          <div class="pill-group">
-            <div class="pill-item"><input type="radio" id="abroad-yes" name="abroad" value="있다"><label
-                for="abroad-yes"><span class="pill-emoji">✈️</span> 있다</label></div>
-            <div class="pill-item"><input type="radio" id="abroad-no" name="abroad" value="없다"><label
-                for="abroad-no"><span class="pill-emoji">🏠</span> 없다</label></div>
+          <p class="field-label" id="q-abroad">해외 거주 또는 영어 노출 경험이 있나요?<span class="req" aria-hidden="true">*</span></p>
+          <div class="pill-group" role="radiogroup" aria-labelledby="q-abroad" aria-required="true">
+            <div class="pill-item"><input type="radio" id="abroad-yes" name="abroad" value="있다"><label for="abroad-yes">있다</label></div>
+            <div class="pill-item"><input type="radio" id="abroad-no" name="abroad" value="없다"><label for="abroad-no">없다</label></div>
           </div>
           <div class="cond-field" id="abroad-detail-wrap" style="display:none">
             <label class="field-label" for="s2-abroad-detail">해외 거주 또는 영어 노출 경험이 있다면 어디서 얼마나 어떤 목적으로 있으셨나요?</label>
-            <textarea class="field-textarea" id="s2-abroad-detail" placeholder="예: 미국 1년 어학연수, 캐나다 워킹홀리데이 6개월 등"
-              style="min-height:80px;"></textarea>
+            <span class="ln"><textarea class="field-textarea" id="s2-abroad-detail" rows="2" placeholder="예: 미국 1년 어학연수, 캐나다 워킹홀리데이 6개월 등"></textarea></span>
           </div>
         </div>
       </div>
-      <div id="err-2" class="field-error">⚠️ 필수 항목을 모두 선택해주세요.</div>
+      <div id="err-2" class="field-error" role="alert">필수 항목을 모두 선택해주세요.</div>
       <div class="btn-row">
-        <button class="btn-back" onclick="prevStep(2)">← 이전</button>
-        <button class="btn-next" onclick="nextStep(2)">다음 단계 →</button>
+        <button type="button" class="btn-back" onclick="prevStep(2)">← 이전</button>
+        <button type="button" class="btn-next" onclick="nextStep(2)">다음 단계 →</button>
       </div>
     </div>
 
-    <!-- ═══ STEP 3: 영어 수준 ═══ -->
+    <!-- 3 영어 수준 -->
     <div class="form-step" id="step-3">
       <div class="step-head">
-        <div class="step-tag">Step 3 — 영어 학습 &amp; 수준</div>
-        <h2 class="step-h2">영어 실력이<br><span class="red">궁금해요!</span></h2>
+        <p class="step-tag"><span lang="en">Step 3</span> — 영어 학습 &amp; 수준</p>
+        <h2 class="step-h2" tabindex="-1">영어 실력이<br>궁금해요!</h2>
         <p class="step-sub">현재 영어 수준과 학습 목적을 알려주시면 최적의 반을 배정해 드립니다.</p>
       </div>
       <div class="form-card">
         <div class="field-group">
-          <label class="field-label">영어 학습 경험을 모두 선택해주세요.<span class="req">*</span> <span class="opt">(복수 가능)</span></label>
-          <div class="pill-group col2">
-            <div class="pill-item"><input type="checkbox" id="exp-1" name="exp" value="스터디 경험이 있다"><label for="exp-1"><span
-                  class="pill-emoji">📚</span> 스터디 경험이 있다</label></div>
-            <div class="pill-item"><input type="checkbox" id="exp-2" name="exp" value="영어학원/회화수업 경험이 있다"><label
-                for="exp-2"><span class="pill-emoji">🏫</span> 영어학원/회화수업 경험이 있다</label></div>
-            <div class="pill-item"><input type="checkbox" id="exp-3" name="exp" value="혼자 공부해봤다"><label for="exp-3"><span
-                  class="pill-emoji">💻</span> 혼자 공부해봤다</label></div>
-            <div class="pill-item"><input type="checkbox" id="exp-4" name="exp" value="없다"><label for="exp-4"><span
-                  class="pill-emoji">🙈</span> 없다</label></div>
+          <p class="field-label" id="q-exp">영어 학습 경험을 모두 선택해주세요.<span class="req">*</span> <span class="opt">(복수 가능)</span></p>
+          <div class="pill-group col2" role="group" aria-labelledby="q-exp">
+            <div class="pill-item"><input type="checkbox" id="exp-1" name="exp" value="스터디 경험이 있다"><label for="exp-1">스터디 경험이 있다</label></div>
+            <div class="pill-item"><input type="checkbox" id="exp-2" name="exp" value="영어학원/회화수업 경험이 있다"><label for="exp-2">영어학원/회화수업 경험이 있다</label></div>
+            <div class="pill-item"><input type="checkbox" id="exp-3" name="exp" value="혼자 공부해봤다"><label for="exp-3">혼자 공부해봤다</label></div>
+            <div class="pill-item"><input type="checkbox" id="exp-4" name="exp" value="없다"><label for="exp-4">없다</label></div>
           </div>
         </div>
         <hr class="form-divider">
         <div class="field-group">
-          <label class="field-label">영어 공부하는 이유를 모두 선택해주세요.<span class="req">*</span> <span
-              class="opt">(복수가능)</span></label>
-          <div class="pill-group col2">
-            <div class="pill-item"><input type="checkbox" id="pur-1" name="purpose" value="회화 기초"><label
-                for="pur-1"><span class="pill-emoji">🌱</span> 회화 기초</label></div>
-            <div class="pill-item"><input type="checkbox" id="pur-2" name="purpose" value="원어민과 자연스럽게 대화"><label
-                for="pur-2"><span class="pill-emoji">🗣️</span> 원어민과 자연스럽게 대화</label></div>
-            <div class="pill-item"><input type="checkbox" id="pur-3" name="purpose" value="여행영어"><label
-                for="pur-3"><span class="pill-emoji">✈️</span> 여행영어</label></div>
-            <div class="pill-item"><input type="checkbox" id="pur-4" name="purpose" value="취업 / 직장"><label
-                for="pur-4"><span class="pill-emoji">💼</span> 취업 / 직장</label></div>
-            <div class="pill-item"><input type="checkbox" id="pur-5" name="purpose" value="시험 준비"><label
-                for="pur-5"><span class="pill-emoji">📝</span> 시험 준비</label></div>
-            <div class="pill-item"><input type="checkbox" id="pur-6" name="purpose" value="취미 / 자기계발"><label
-                for="pur-6"><span class="pill-emoji">🌟</span> 취미 / 자기계발</label></div>
-            <div class="pill-item"><input type="checkbox" id="pur-7" name="purpose" value="기타"><label for="pur-7"><span
-                  class="pill-emoji">💬</span> 기타</label></div>
+          <p class="field-label" id="q-purpose">영어 공부하는 이유를 모두 선택해주세요.<span class="req">*</span> <span class="opt">(복수가능)</span></p>
+          <div class="pill-group col2" role="group" aria-labelledby="q-purpose">
+            <div class="pill-item"><input type="checkbox" id="pur-1" name="purpose" value="회화 기초"><label for="pur-1">회화 기초</label></div>
+            <div class="pill-item"><input type="checkbox" id="pur-2" name="purpose" value="원어민과 자연스럽게 대화"><label for="pur-2">원어민과 자연스럽게 대화</label></div>
+            <div class="pill-item"><input type="checkbox" id="pur-3" name="purpose" value="여행영어"><label for="pur-3">여행영어</label></div>
+            <div class="pill-item"><input type="checkbox" id="pur-4" name="purpose" value="취업 / 직장"><label for="pur-4">취업 / 직장</label></div>
+            <div class="pill-item"><input type="checkbox" id="pur-5" name="purpose" value="시험 준비"><label for="pur-5">시험 준비</label></div>
+            <div class="pill-item"><input type="checkbox" id="pur-6" name="purpose" value="취미 / 자기계발"><label for="pur-6">취미 / 자기계발</label></div>
+            <div class="pill-item"><input type="checkbox" id="pur-7" name="purpose" value="기타"><label for="pur-7">기타</label></div>
           </div>
           <div class="cond-field" id="pur-other-wrap" style="display:none">
-            <input class="field-input" id="s3-pur-other" type="text" placeholder="기타 목적을 입력해주세요">
+            <span class="ln"><input class="field-input" id="s3-pur-other" type="text" placeholder="기타 목적을 입력해주세요" aria-label="기타 목적"></span>
           </div>
         </div>
         <hr class="form-divider">
         <div class="field-group">
-          <label class="field-label">본인이 생각하는 현재 영어 수준은 어느 정도인가요?<span class="req">*</span></label>
-          <div class="pill-group">
-            <div class="pill-item"><input type="radio" id="lv-1" name="level" value="왕초보"><label for="lv-1">🐣
-                왕초보</label></div>
-            <div class="pill-item"><input type="radio" id="lv-2" name="level" value="초급"><label for="lv-2">🌱 초급</label>
-            </div>
-            <div class="pill-item"><input type="radio" id="lv-3" name="level" value="중급"><label for="lv-3">📈 중급</label>
-            </div>
-            <div class="pill-item"><input type="radio" id="lv-4" name="level" value="고급"><label for="lv-4">🔥 고급</label>
-            </div>
-            <div class="pill-item"><input type="radio" id="lv-5" name="level" value="원어민 프리토킹 가능"><label for="lv-5">⚡
-                원어민 프리토킹 가능</label></div>
+          <p class="field-label" id="q-level">본인이 생각하는 현재 영어 수준은 어느 정도인가요?<span class="req" aria-hidden="true">*</span></p>
+          <div class="pill-group scale" role="radiogroup" aria-labelledby="q-level" aria-required="true">
+            <div class="pill-item"><input type="radio" id="lv-1" name="level" value="왕초보"><label for="lv-1">왕초보</label></div>
+            <div class="pill-item"><input type="radio" id="lv-2" name="level" value="초급"><label for="lv-2">초급</label></div>
+            <div class="pill-item"><input type="radio" id="lv-3" name="level" value="중급"><label for="lv-3">중급</label></div>
+            <div class="pill-item"><input type="radio" id="lv-4" name="level" value="고급"><label for="lv-4">고급</label></div>
+            <div class="pill-item"><input type="radio" id="lv-5" name="level" value="원어민 프리토킹 가능"><label for="lv-5">원어민 프리토킹 가능</label></div>
           </div>
         </div>
         <hr class="form-divider">
         <div class="field-group">
-          <label class="field-label">영어로 말할 때 가장 어려운 점은 무엇인가요? <span class="opt">(복수 가능)</span></label>
-          <div class="pill-group col2">
-            <div class="pill-item"><input type="checkbox" id="diff-1" name="difficulty" value="문장이 잘 안 만들어진다"><label
-                for="diff-1"><span class="pill-emoji">🤔</span> 문장이 잘 안 만들어진다</label></div>
-            <div class="pill-item"><input type="checkbox" id="diff-2" name="difficulty" value="단어가 부족하다"><label
-                for="diff-2"><span class="pill-emoji">📖</span> 단어가 부족하다</label></div>
-            <div class="pill-item"><input type="checkbox" id="diff-3" name="difficulty" value="듣기가 어렵다"><label
-                for="diff-3"><span class="pill-emoji">👂</span> 듣기가 어렵다</label></div>
-            <div class="pill-item"><input type="checkbox" id="diff-4" name="difficulty" value="자신감이 없다"><label
-                for="diff-4"><span class="pill-emoji">😰</span> 자신감이 없다</label></div>
-            <div class="pill-item"><input type="checkbox" id="diff-5" name="difficulty" value="프리토킹이 어렵다"><label
-                for="diff-5"><span class="pill-emoji">💬</span> 프리토킹이 어렵다</label></div>
-            <div class="pill-item"><input type="checkbox" id="diff-6" name="difficulty" value="문법이나 구동사를 모른다"><label
-                for="diff-6"><span class="pill-emoji">📐</span> 문법이나 구동사를 모른다</label></div>
-            <div class="pill-item"><input type="checkbox" id="diff-7" name="difficulty" value="기타"><label
-                for="diff-7"><span class="pill-emoji">➕</span> 기타</label></div>
+          <p class="field-label" id="q-diff">영어로 말할 때 가장 어려운 점은 무엇인가요? <span class="opt">(복수 가능)</span></p>
+          <div class="pill-group col2" role="group" aria-labelledby="q-diff">
+            <div class="pill-item"><input type="checkbox" id="diff-1" name="difficulty" value="문장이 잘 안 만들어진다"><label for="diff-1">문장이 잘 안 만들어진다</label></div>
+            <div class="pill-item"><input type="checkbox" id="diff-2" name="difficulty" value="단어가 부족하다"><label for="diff-2">단어가 부족하다</label></div>
+            <div class="pill-item"><input type="checkbox" id="diff-3" name="difficulty" value="듣기가 어렵다"><label for="diff-3">듣기가 어렵다</label></div>
+            <div class="pill-item"><input type="checkbox" id="diff-4" name="difficulty" value="자신감이 없다"><label for="diff-4">자신감이 없다</label></div>
+            <div class="pill-item"><input type="checkbox" id="diff-5" name="difficulty" value="프리토킹이 어렵다"><label for="diff-5">프리토킹이 어렵다</label></div>
+            <div class="pill-item"><input type="checkbox" id="diff-6" name="difficulty" value="문법이나 구동사를 모른다"><label for="diff-6">문법이나 구동사를 모른다</label></div>
+            <div class="pill-item"><input type="checkbox" id="diff-7" name="difficulty" value="기타"><label for="diff-7">기타</label></div>
           </div>
           <div class="cond-field" id="diff-other-wrap" style="display:none">
-            <input class="field-input" id="s3-diff-other" type="text" placeholder="기타 어려운 점을 입력해주세요">
+            <span class="ln"><input class="field-input" id="s3-diff-other" type="text" placeholder="기타 어려운 점을 입력해주세요" aria-label="기타 어려운 점"></span>
           </div>
         </div>
       </div>
-      <div id="err-3" class="field-error">⚠️ 필수 항목을 모두 선택해주세요.</div>
+      <div id="err-3" class="field-error" role="alert">필수 항목을 모두 선택해주세요.</div>
       <div class="btn-row">
-        <button class="btn-back" onclick="prevStep(3)">← 이전</button>
-        <button class="btn-next" onclick="nextStep(3)">다음 단계 →</button>
+        <button type="button" class="btn-back" onclick="prevStep(3)">← 이전</button>
+        <button type="button" class="btn-next" onclick="nextStep(3)">다음 단계 →</button>
       </div>
     </div>
 
-    <!-- ═══ STEP 4: 일정 & 마무리 ═══ -->
+    <!-- 4 일정과 마무리 -->
     <div class="form-step" id="step-4">
       <div class="step-head">
-        <div class="step-tag">Step 4 — 일정 &amp; 관심 과정</div>
-        <h2 class="step-h2">마지막<br><span class="red">단계예요!</span></h2>
+        <p class="step-tag"><span lang="en">Step 4</span> — 일정 &amp; 관심 과정</p>
+        <h2 class="step-h2" tabindex="-1">마지막<br>단계예요!</h2>
         <p class="step-sub">가능한 시간과 관심 과정을 선택해주세요.</p>
       </div>
       <div class="form-card">
         <div class="field-group">
-          <label class="field-label">가능한 시간을 모두 선택해주세요. <span class="opt">(복수 가능)</span></label>
-          <div class="pill-group col2">
-            <div class="pill-item"><input type="checkbox" id="sch-6" name="schedule" value="오전 10:00~11:30"><label
-                for="sch-6"><span class="pill-emoji">🌅</span> 오전 10:00~11:30</label></div>
-            <div class="pill-item"><input type="checkbox" id="sch-7" name="schedule" value="오전 11:00~12:30"><label
-                for="sch-7"><span class="pill-emoji">🌅</span> 오전 11:00~12:30</label></div>
-            <div class="pill-item"><input type="checkbox" id="sch-1" name="schedule" value="오전 가능"><label
-                for="sch-1"><span class="pill-emoji">🌅</span> 오전 가능</label></div>
-            <div class="pill-item"><input type="checkbox" id="sch-2" name="schedule" value="월수 저녁 가능"><label
-                for="sch-2"><span class="pill-emoji">🌙</span> 월수 저녁 가능</label></div>
-            <div class="pill-item"><input type="checkbox" id="sch-3" name="schedule" value="화목 저녁 가능"><label
-                for="sch-3"><span class="pill-emoji">🌙</span> 화목 저녁 가능</label></div>
-            <div class="pill-item"><input type="checkbox" id="sch-4" name="schedule" value="주말 가능"><label
-                for="sch-4"><span class="pill-emoji">🎉</span> 주말 가능</label></div>
-            <div class="pill-item"><input type="checkbox" id="sch-5" name="schedule" value="시간 조정 가능"><label
-                for="sch-5"><span class="pill-emoji">🔄</span> 시간 조정 가능</label></div>
+          <p class="field-label" id="q-schedule">가능한 시간을 모두 선택해주세요. <span class="opt">(복수 가능)</span></p>
+          <div class="pill-group col2" role="group" aria-labelledby="q-schedule">
+            <div class="pill-item"><input type="checkbox" id="sch-6" name="schedule" value="오전 10:00~11:30"><label for="sch-6">오전 10:00~11:30</label></div>
+            <div class="pill-item"><input type="checkbox" id="sch-7" name="schedule" value="오전 11:00~12:30"><label for="sch-7">오전 11:00~12:30</label></div>
+            <div class="pill-item"><input type="checkbox" id="sch-1" name="schedule" value="오전 가능"><label for="sch-1">오전 가능</label></div>
+            <div class="pill-item"><input type="checkbox" id="sch-2" name="schedule" value="월수 저녁 가능"><label for="sch-2">월수 저녁 가능</label></div>
+            <div class="pill-item"><input type="checkbox" id="sch-3" name="schedule" value="화목 저녁 가능"><label for="sch-3">화목 저녁 가능</label></div>
+            <div class="pill-item"><input type="checkbox" id="sch-4" name="schedule" value="주말 가능"><label for="sch-4">주말 가능</label></div>
+            <div class="pill-item"><input type="checkbox" id="sch-5" name="schedule" value="시간 조정 가능"><label for="sch-5">시간 조정 가능</label></div>
           </div>
         </div>
         <hr class="form-divider">
         <div class="field-group">
-          <label class="field-label">현재 더 관심 있는 과정은 무엇인가요? <span class="opt">(복수 가능)</span></label>
-          <dl class="program-guide">
-            <div id="academy-guide">
-              <dt>아카데미 · 배우고 다듬기</dt>
-              <dd>한국인 전문 선생님과 문장·표현을 배우고, 틀린 이유를 짚으며 말하기를 연습해요.</dd>
-            </div>
-            <div id="study-guide">
-              <dt>스터디 · 대화로 써보기</dt>
-              <dd>미리 받은 주제지로 준비하고, 영어권 원어민·멤버들과 대화해요. 리더가 진행을 도와요.</dd>
-            </div>
-          </dl>
-          <section class="program-videos" id="program-videos" aria-label="과정 안내 영상">
-            <div class="video-guide-body">
-              <p class="video-guide-intro" id="video-guide-intro">두 과정의 차이를 영상으로 확인해주세요. 원하는 영상 하나를 끝까지 시청하면 신청할 수 있어요. 영상은 소리 없이 재생됩니다.</p>
-              <div class="video-length-options" role="group" aria-label="영상 선택">
-                <button type="button" class="video-length-button" id="video-summary-button" aria-pressed="true" aria-controls="program-video">요약본 보기 · 31초</button>
-                <button type="button" class="video-length-button" id="video-full-button" aria-pressed="false" aria-controls="program-video">자세히 보기 · 2분 4초</button>
+          <p class="field-label" id="q-program">현재 더 관심 있는 과정은 무엇인가요? <span class="opt">(복수 가능)</span></p>
+          <div class="course">
+            <dl class="program-guide">
+              <div id="academy-guide">
+                <dt>아카데미 · 배우고 다듬기</dt>
+                <dd>한국인 전문 선생님과 문장·표현을 배우고, 틀린 이유를 짚으며 말하기를 연습해요.</dd>
               </div>
-              <p class="video-status" id="video-status" role="status" aria-live="polite">요약본을 끝까지 시청해주세요.</p>
-              <video class="program-video" id="program-video" controls muted playsinline preload="metadata" width="1080" height="1920" aria-label="아카데미와 스터디 차이 안내 영상" aria-describedby="video-guide-intro video-status">
-                브라우저가 영상 재생을 지원하지 않습니다.
-              </video>
-              <p class="video-error" id="video-error" role="alert" hidden>영상을 재생할 수 없어요. 다른 브라우저에서 다시 시도하시거나 더박스에 문의해주세요.</p>
+              <div id="study-guide">
+                <dt>스터디 · 대화로 써보기</dt>
+                <dd>미리 받은 주제지로 준비하고, 영어권 원어민·멤버들과 대화해요. 리더가 진행을 도와요.</dd>
+              </div>
+            </dl>
+            <section class="program-videos" id="program-videos" aria-label="과정 안내 영상">
+              <div class="video-guide-body">
+                <p class="video-guide-intro" id="video-guide-intro">두 과정의 차이를 영상으로 확인해주세요. 원하는 영상 하나를 끝까지 시청하면 신청할 수 있어요. 영상은 소리 없이 재생됩니다.</p>
+                <div class="video-length-options" role="group" aria-label="영상 선택">
+                  <button type="button" class="video-length-button" id="video-summary-button" aria-pressed="true" aria-controls="program-video">요약본 보기 · 31초</button>
+                  <button type="button" class="video-length-button" id="video-full-button" aria-pressed="false" aria-controls="program-video">자세히 보기 · 2분 4초</button>
+                </div>
+                <p class="video-status" id="video-status" role="status" aria-live="polite">요약본을 끝까지 시청해주세요.</p>
+                <video class="program-video" id="program-video" controls muted playsinline preload="metadata" width="1080" height="1920" aria-label="아카데미와 스터디 차이 안내 영상" aria-describedby="video-guide-intro video-status">
+                  브라우저가 영상 재생을 지원하지 않습니다.
+                </video>
+                <p class="video-error" id="video-error" role="alert" hidden>영상을 재생할 수 없어요. 다른 브라우저에서 다시 시도하시거나 더박스에 문의해주세요.</p>
+              </div>
+            </section>
+            <div class="pick">
+              <div class="pill-group stack" role="group" aria-labelledby="q-program">
+                <div class="pill-item"><input type="checkbox" id="prog-1" name="program" value="아카데미" aria-describedby="academy-guide"><label for="prog-1">아카데미</label></div>
+                <div class="pill-item"><input type="checkbox" id="prog-2" name="program" value="스터디" aria-describedby="study-guide"><label for="prog-2">스터디</label></div>
+                <div class="pill-item"><input type="checkbox" id="prog-3" name="program" value="상담 후 결정"><label for="prog-3">상담 후 결정</label></div>
+              </div>
+              <p class="choice-hint">아직 잘 모르겠다면 ‘상담 후 결정’을 선택해주세요. 두 과정을 함께 할 수도 있어요.</p>
             </div>
-          </section>
-          <div class="pill-group">
-            <div class="pill-item"><input type="checkbox" id="prog-1" name="program" value="아카데미" aria-describedby="academy-guide"><label for="prog-1"><span
-                  class="pill-emoji">🏫</span> 아카데미</label></div>
-            <div class="pill-item"><input type="checkbox" id="prog-2" name="program" value="스터디" aria-describedby="study-guide"><label for="prog-2"><span
-                  class="pill-emoji">📚</span> 스터디</label></div>
-            <div class="pill-item"><input type="checkbox" id="prog-3" name="program" value="상담 후 결정"><label
-                for="prog-3"><span class="pill-emoji">💭</span> 상담 후 결정</label></div>
           </div>
-          <p class="choice-hint">아직 잘 모르겠다면 ‘상담 후 결정’을 선택해주세요. 두 과정을 함께 할 수도 있어요.</p>
         </div>
         <hr class="form-divider">
         <div class="field-group">
           <label class="field-label" for="s4-notes">이외에 궁금하신 점이나, 상담시 참고할 내용 <span class="opt">(선택)</span></label>
-          <textarea class="field-textarea" id="s4-notes" placeholder="있으면 자유롭게 적어주시면 감사하겠습니다 😊"></textarea>
+          <span class="ln"><textarea class="field-textarea" id="s4-notes" rows="3" placeholder="있으면 자유롭게 적어주시면 감사하겠습니다 😊"></textarea></span>
         </div>
       </div>
       <!-- 스팸 방지용 숨김 필드 (사람은 비워둠) -->
@@ -1557,7 +712,7 @@
 
       <!-- 개인정보 수집·이용 동의 -->
       <details class="consent-box">
-        <summary>[필수] 개인정보 수집·이용 동의 &nbsp;(자세히 보기)</summary>
+        <summary>[필수] 개인정보 수집·이용 동의 &nbsp;<span class="more">(자세히 보기)</span></summary>
         <div class="consent-body">
           · 수집 항목: 이름, 생년월일, 연락처, 거주지역, 상담 설문 응답<br>
           · 이용 목적: 영어회화 상담 진행 및 반 배정 안내<br>
@@ -1571,32 +726,38 @@
         <span>개인정보 수집·이용에 동의합니다. (필수)</span>
       </label>
 
-      <div id="err-4" class="field-error" role="alert" aria-live="assertive">⚠️ 오류가 발생했습니다. 다시 시도해주세요.</div>
+      <div id="err-4" class="field-error" role="alert" aria-live="assertive">오류가 발생했습니다. 다시 시도해주세요.</div>
       <div class="btn-row">
-        <button class="btn-back" onclick="prevStep(4)">← 이전</button>
-        <button class="btn-next" id="submit-btn" onclick="submitForm()">상담 신청 완료 ✓</button>
+        <button type="button" class="btn-back" onclick="prevStep(4)">← 이전</button>
+        <button type="button" class="btn-next" id="submit-btn" onclick="submitForm()">상담 신청 완료 ✓</button>
       </div>
     </div>
 
-    <!-- SUCCESS -->
+    <!-- 완료 -->
     <div class="success-box" id="success-box">
-      <div class="success-icon" id="success-icon">🎉</div>
-      <div class="success-tag" id="success-tag">신청 완료</div>
-      <h2 class="success-h" id="success-title">신청이<br><span class="green">완료됐어요!</span></h2>
-      <p class="success-p" id="success-desc"></p>
-      <div class="success-actions" id="success-actions"></div>
-      <p class="success-help" id="success-help"></p>
-      <a href="#" class="success-back" onclick="location.reload();return false;">← 처음으로 돌아가기</a>
-      <p class="photo-disclaimer">상담 후 멤버가 되실 경우, 수업이나 행사 중 사진 촬영이 있을 수 있으며 SNS 및 홍보에 활용될 수 있습니다.</p>
+      <div class="two">
+        <div class="stamp-at"><div class="success-tag" id="success-tag">신청 완료</div></div>
+        <div>
+          <div class="success-icon" id="success-icon" hidden aria-hidden="true"></div>
+          <h2 class="success-h" id="success-title" tabindex="-1">신청이<br><span class="green">완료됐어요!</span></h2>
+          <p class="success-p" id="success-desc"></p>
+          <div class="success-actions" id="success-actions"></div>
+          <p class="success-help" id="success-help"></p>
+          <a href="#" class="success-back" onclick="location.reload();return false;">← 처음으로 돌아가기</a>
+          <p class="photo-disclaimer">상담 후 멤버가 되실 경우, 수업이나 행사 중 사진 촬영이 있을 수 있으며 SNS 및 홍보에 활용될 수 있습니다.</p>
+        </div>
+      </div>
     </div>
 
-  </div><!-- /form-container -->
+  </div>
+</main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">THE<span>BOX</span> 📦</div>
-    <div class="footer-info"><a href="mailto:busanthebox@gmail.com">busanthebox@gmail.com</a><br>© 2026 THE BOX 부산 영어회화</div>
-  </footer>
+<footer>
+  <div class="footer-logo" lang="en"><span class="logo-the">THE</span><span class="logo-box">BOX</span></div>
+  <!-- 위쪽 빨간 띠에서 흐르던 말은 여기 한 번만 멈춰 둔다 -->
+  <p class="foot-line">더박스 상담 신청 · <span lang="en">ENGLISH ACADEMY</span> · <span lang="en">TheBox Busan</span> · <span lang="en">Korean Community</span></p>
+  <div class="footer-info"><a href="mailto:busanthebox@gmail.com">busanthebox@gmail.com</a><br>© 2026 THE BOX 부산 영어회화</div>
+</footer>
 
   <script>
     // ★ Apps Script 웹 앱 URL
@@ -1710,7 +871,7 @@
       }
 
       document.getElementById('prog-label').textContent = 'Step ' + n + ' / ' + TOTAL;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
     }
 
     function nextStep(step) {
@@ -1720,37 +881,38 @@
       if (step === 1) {
         if (!v('s1-name') || !v('s1-birth') || !v('s1-contact') || !v('s1-region')) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 필수 항목을 모두 입력해주세요.';
+          err.textContent = '필수 항목을 모두 입력해주세요.';
           return;
         }
 
         const contactDigits = v('s1-contact').replace(/\D/g, '');
         if (contactDigits.length < 10 || contactDigits.length > 11) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 연락처를 정확히 입력해주세요. (숫자 10~11자리)';
+          err.textContent = '연락처를 정확히 입력해주세요. (숫자 10~11자리)';
           return;
         }
 
         const birthDigits = v('s1-birth').replace(/\D/g, '');
         if (birthDigits.length !== 8) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 생년월일 8자리를 정확히 입력해주세요. (예: 2003.03.30)';
+          err.textContent = '생년월일 8자리를 정확히 입력해주세요. (예: 2003.03.30)';
           return;
         }
 
         const score = document.querySelector('input[name="score"]:checked');
         if (!score) {
           err.style.display = 'block';
+          err.textContent = '필수 항목을 모두 입력해주세요.';
           return;
         }
 
         if (score.value === '예' && !v('s1-score-detail')) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 어학 성적이 있다면 상세 내용을 입력해주세요.';
+          err.textContent = '어학 성적이 있다면 상세 내용을 입력해주세요.';
           return;
         }
 
-        err.textContent = '⚠️ 필수 항목을 모두 입력해주세요.';
+        err.textContent = '필수 항목을 모두 입력해주세요.';
       }
 
       if (step === 2) {
@@ -1759,23 +921,23 @@
 
         if (!source || !abroad) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 필수 항목을 모두 선택해주세요.';
+          err.textContent = '필수 항목을 모두 선택해주세요.';
           return;
         }
 
         if (document.getElementById('src-other').checked && !v('s2-source-other')) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 기타 경로를 선택하셨다면 내용을 입력해주세요.';
+          err.textContent = '기타 경로를 선택하셨다면 내용을 입력해주세요.';
           return;
         }
 
         if (abroad.value === '있다' && !v('s2-abroad-detail')) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 해외 거주 또는 영어 노출 경험 내용을 입력해주세요.';
+          err.textContent = '해외 거주 또는 영어 노출 경험 내용을 입력해주세요.';
           return;
         }
 
-        err.textContent = '⚠️ 필수 항목을 모두 선택해주세요.';
+        err.textContent = '필수 항목을 모두 선택해주세요.';
       }
 
       if (step === 3) {
@@ -1785,25 +947,25 @@
 
         if (!exp || !purposes.length || !level) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 필수 항목을 모두 선택해주세요.';
+          err.textContent = '필수 항목을 모두 선택해주세요.';
           return;
         }
 
         const otherPurposeChecked = document.getElementById('pur-7').checked;
         if (otherPurposeChecked && !v('s3-pur-other')) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 기타 목적을 선택하셨다면 내용을 입력해주세요.';
+          err.textContent = '기타 목적을 선택하셨다면 내용을 입력해주세요.';
           return;
         }
 
         const otherDifficultyChecked = document.getElementById('diff-7').checked;
         if (otherDifficultyChecked && !v('s3-diff-other')) {
           err.style.display = 'block';
-          err.textContent = '⚠️ 기타 어려운 점을 선택하셨다면 내용을 입력해주세요.';
+          err.textContent = '기타 어려운 점을 선택하셨다면 내용을 입력해주세요.';
           return;
         }
 
-        err.textContent = '⚠️ 필수 항목을 모두 선택해주세요.';
+        err.textContent = '필수 항목을 모두 선택해주세요.';
       }
 
       goStep(step + 1);
@@ -1882,14 +1044,14 @@
 
       if (typeof window.programVideoComplete !== 'function' || !window.programVideoComplete()) {
         err.style.display = 'block';
-        err.textContent = '⚠️ 안내 영상 하나를 끝까지 시청해주세요.';
-        document.getElementById('program-videos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        err.textContent = '안내 영상 하나를 끝까지 시청해주세요.';
+        document.getElementById('program-videos').scrollIntoView({ block: 'start' });
         return;
       }
 
       if (!document.getElementById('consent-agree').checked) {
         err.style.display = 'block';
-        err.textContent = '⚠️ 개인정보 수집·이용에 동의해주세요.';
+        err.textContent = '개인정보 수집·이용에 동의해주세요.';
         return;
       }
 
@@ -1966,21 +1128,190 @@
         if (progressWrap) progressWrap.style.display = 'none';
 
         setTimeout(() => {
-          const targetY = successBox.getBoundingClientRect().top + window.pageYOffset - 80;
           window.scrollTo({
-            top: targetY,
-            behavior: 'smooth'
+            top: 0,
+            behavior: 'auto'
           });
         }, 60);
 
       } catch (e) {
-        err.textContent = '⚠️ 전송에 실패했습니다. 잠시 후 다시 시도하시거나 busanthebox@gmail.com 으로 문의해주세요.';
+        err.textContent = '전송에 실패했습니다. 잠시 후 다시 시도하시거나 busanthebox@gmail.com 으로 문의해주세요.';
         err.style.display = 'block';
         btn.textContent = '상담 신청 완료 ✓';
         btn.disabled = false;
       }
     }
   </script>
-</body>
+  <script>
+/* 여기부터는 보이는 쪽만 거드는 코드다. 검사 규칙, 항목, 보내는 내용은 위의 원래 코드가 그대로 맡는다 */
+(() => {
+  const $ = i => document.getElementById(i), B = document.body, on = n => document.querySelector('input[name="' + n + '"]:checked');
+  let bad = null;
 
+  // 안내 문구를 빠진 칸 바로 아래로 옮기고, 그 칸에 표시를 하고, 그 칸으로 간다
+  function clear() {
+    if (!bad) return;
+    bad.box.classList.remove('bad');
+    bad.f.removeAttribute('aria-invalid');
+    bad.d ? bad.f.setAttribute('aria-describedby', bad.d) : bad.f.removeAttribute('aria-describedby');
+    bad.err.style.display = 'none';
+    bad = null;
+  }
+  function point(err, f, after, box) {
+    after.after(err);
+    box.classList.add('bad');
+    bad = { err, f, box, d: f.getAttribute('aria-describedby') };
+    f.setAttribute('aria-invalid', 'true');
+    f.setAttribute('aria-describedby', ((bad.d || '') + ' ' + err.id).trim());
+    const r = box.getBoundingClientRect(), e = err.getBoundingClientRect();
+    if (r.top < 90 || e.bottom > document.documentElement.clientHeight - 24) scrollBy(0, r.top - Math.max(90, (document.documentElement.clientHeight - (e.bottom - r.top)) / 2.6));
+    f.focus({ preventScroll: true });
+  }
+  // 이름표로 칸을 찾는다: 적는 칸이면 줄 아래, 고르는 칸이면 고르는 목록 아래
+  function at(err, key) {
+    const f = $(key) || on(key) || document.querySelector('input[name="' + key + '"]');
+    const k = f.closest('.consent-check,.quota-ack');
+    // '남은 횟수' 상자는 통째로 다시 그려지므로 안내는 그 안이 아니라 상자 바로 아래에 둔다
+    if (k) return point(err, f, k.closest('.quota-box') || k, k);
+    if (f.closest('.pill-group')) { const g = f.closest('.pill-group'); return point(err, f, g, f.closest('.field-group')); }
+    point(err, f, f.closest('.ln'), f.closest('.ln').parentElement);
+  }
+  const shown = e => e && e.style.display === 'block';
+  for (const t of ['input', 'change']) document.addEventListener(t, e => { if (bad && bad.box.contains(e.target)) clear(); });
+
+  // 적는 만큼 줄이 늘어난다. 화면을 돌리거나 창 폭이 바뀌어도 다시 잰다 (숨은 칸은 다시 보일 때)
+  document.querySelectorAll('textarea').forEach(t => {
+    const fit = () => { if (!t.offsetWidth) return; const y = scrollY, h = parseFloat(getComputedStyle(t).getPropertyValue('--h')), r = +t.rows; t.style.setProperty('--r', r); t.style.setProperty('--r', Math.max(r, Math.round((t.scrollHeight - 8) / h))); if (scrollY !== y) scrollTo(0, y); };
+    t.style.setProperty('--r', t.rows); t.addEventListener('input', fit);
+    let w = 0;
+    new ResizeObserver(() => { if (t.offsetWidth !== w) { w = t.offsetWidth; requestAnimationFrame(fit); } }).observe(t);
+  });
+
+  function done(p) {
+    return p.then(x => {
+      const s = $('success-box');
+      if (s.style.display === 'block' && B.dataset.step !== 'done') { B.dataset.step = 'done'; scrollTo(0, 0); s.querySelector('.success-h').focus({ preventScroll: true }); }
+      return x;
+    });
+  }
+
+  if ($('step-1')) {
+    // 상담지
+    B.dataset.step = 1;
+    const go = goStep, next = nextStep, send = submitForm, home = { 4: $('err-4').nextElementSibling };
+    goStep = n => {
+      const from = +B.dataset.step, el = $('step-' + n);
+      el.style.setProperty('--from', (n < from ? -18 : 18) + 'px');
+      B.classList.add('moved'); B.dataset.step = n; go(n);
+      const h = el.querySelector('.step-h2');
+      if (n === 1) scrollTo(0, h.getBoundingClientRect().top + scrollY - 140);
+      h.focus({ preventScroll: true });
+    };
+    const num = i => v(i).replace(/\D/g, '');
+    const first = {
+      1: () => ['s1-name', 's1-birth', 's1-contact', 's1-region'].find(i => !v(i)) || (!/^\d{10,11}$/.test(num('s1-contact')) && 's1-contact') || (num('s1-birth').length !== 8 && 's1-birth') || (!on('score') && 'score') || 's1-score-detail',
+      2: () => (!on('source') && 'source') || (!on('abroad') && 'abroad') || ($('src-other').checked && !v('s2-source-other') && 's2-source-other') || 's2-abroad-detail',
+      3: () => (!on('exp') && 'exp') || (!on('purpose') && 'purpose') || (!on('level') && 'level') || ($('pur-7').checked && !v('s3-pur-other') && 's3-pur-other') || 's3-diff-other'
+    };
+    nextStep = s => { clear(); next(s); if (shown($('err-' + s))) at($('err-' + s), first[s]()); };
+    submitForm = () => {
+      clear();
+      const e = $('err-4'), p = send();
+      const place = () => {
+        if (!shown(e)) return;
+        if (!window.programVideoComplete || !programVideoComplete()) return point(e, $('video-summary-button').getAttribute('aria-pressed') === 'true' ? $('video-summary-button') : $('video-full-button'), $('video-status'), $('program-videos'));
+        if (!$('consent-agree').checked) return at(e, 'consent-agree');
+        home[4].before(e);
+      };
+      place();
+      return done(p).then(() => bad || place());
+    };
+    const s = $('video-status');
+    // 영상을 다 보면 '끝까지 시청해주세요' 안내도 함께 거둔다
+    const mark = () => { const ok = /완료/.test(s.textContent); s.classList.toggle('ok', ok); if (ok && bad && bad.box.contains(s)) clear(); };
+    new MutationObserver(mark).observe(s, { childList: true, characterData: true, subtree: true });
+  } else {
+    // 홀딩
+    const draw = renderDatePills, send = submitHolding, row = $('form-error').nextElementSibling;
+    renderDatePills = c => {
+      draw(c);
+      // 달력처럼 요일대로 세운다
+      const days = (CLASS_DAYS[c] || []).map(d => DAY_NAMES[d] + '요일');
+      document.querySelectorAll('.date-pill').forEach(p => { p.style.gridColumn = days.indexOf(p.querySelector('.date-pill-dow').textContent.trim()) + 1; });
+    };
+    submitHolding = () => {
+      clear();
+      const e = $('form-error'), p = send();
+      const place = () => {
+        if (!shown(e)) return;
+        if (!v('f-name')) return at(e, 'f-name');
+        if (!on('class')) return at(e, 'class');
+        if (!selectedDate) { const g = $('date-pill-group'), f = g.querySelector('.date-pill:not(.past)'); return point(e, f, g, g.closest('.field-group')); }
+        if (!$('consent-agree').checked) return at(e, 'consent-agree');
+        if ($('quota-ack') && !$('quota-ack').checked) return at(e, 'quota-ack');
+        row.before(e);
+      };
+      place();
+      return done(p).then(() => bad || place());
+    };
+    document.addEventListener('click', e => { if (bad && e.target.closest('.date-pill')) clear(); });
+  }
+})();
+  </script>
+<script>/* 눈금자와 말풍선: 보이는 것만 맡는다. 답은 원래 있던 칸(level, difficulty)이 그대로 갖는다 */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, el = (t, c, h) => { const e = document.createElement(t); e.className = c; if (h) e.innerHTML = h; return e; };
+
+  // 노란 눈금자
+  const G = document.querySelector('.pill-group.scale'), it = [...G.children], rd = it.map(e => e.querySelector('input'));
+  const bar = el('div', 'rul', '<svg><path class="t1"/><path class="t2"/></svg>'), kn = el('div', 'kn idle', '<i></i>');
+  bar.setAttribute('aria-hidden', 'true'); kn.setAttribute('aria-hidden', 'true'); G.prepend(bar); G.append(kn);
+  let st = [], x = 0, g = null, park = 0;
+  const cur = () => rd.findIndex(r => r.checked), near = p => st.reduce((b, s, i) => Math.abs(s - p) < Math.abs(st[b] - p) ? i : b, 0);
+  const put = p => { x = p; kn.style.transform = 'translateX(' + p + 'px)'; };
+  const lit = i => it.forEach((e, k) => e.classList.toggle('at', k === i));
+  function sit() { const i = cur(); kn.classList.toggle('idle', i < 0 && !still); put(i < 0 ? park : st[i]); lit(i); }
+  function measure() {
+    if (!G.offsetWidth) return;
+    const o = bar.offsetLeft, W = bar.offsetWidth, u = G.offsetWidth / 5 / 20; st = it.map(e => e.offsetLeft + e.offsetWidth / 2); park = o + kn.offsetWidth / 2;
+    let a = '', b = ''; const s0 = st[0] - o;
+    for (let n = -Math.floor(s0 / u); s0 + n * u < W; n++) { const p = Math.round(s0 + n * u) + .5, big = n >= 0 && n <= 80 && n % 20 === 0; if (big) b += 'M' + p + ' 0v42'; else a += 'M' + p + ' 0v' + (n % 5 === 0 ? 24 : 13); }
+    bar.querySelector('.t1').setAttribute('d', a); bar.querySelector('.t2').setAttribute('d', b); if (!g) sit();
+  }
+  const pick = i => { if (!rd[i].checked) { rd[i].checked = true; rd[i].dispatchEvent(new Event('change', { bubbles: true })); } sit(); };
+  rd.forEach(r => r.addEventListener('change', sit));
+  bar.addEventListener('click', e => pick(near(e.clientX - G.getBoundingClientRect().left)));
+  kn.addEventListener('pointerdown', e => { if (e.button) return; g = { id: e.pointerId, p: e.clientX, x }; try { kn.setPointerCapture(e.pointerId); } catch (_) {} kn.classList.add('g'); kn.classList.remove('idle'); e.preventDefault(); });
+  kn.addEventListener('pointermove', e => { if (!g || e.pointerId !== g.id) return; g.m = g.m || Math.abs(e.clientX - g.p) > 4; put(Math.max(park, Math.min(st[4] + 14, g.x + e.clientX - g.p))); lit(near(x)); });
+  const up = e => { if (!g || e.pointerId !== g.id) return; const m = g.m; g = null; kn.classList.remove('g'); m && e.type === 'pointerup' ? pick(near(x)) : sit(); };
+  kn.addEventListener('pointerup', up); kn.addEventListener('pointercancel', up);
+  new ResizeObserver(measure).observe(G); measure();
+
+  // 말풍선
+  const Q = document.getElementById('q-diff').nextElementSibling, box = el('div', 'dif'), B = el('div', 'bub'), dots = '<span class="d3"><b></b><b></b><b></b></span>';
+  B.setAttribute('aria-hidden', 'true'); Q.before(box); box.append(Q, B);
+  const bx = [...Q.querySelectorAll('input')]; let run = 0, list = [], at = 0;
+  const zz = ms => new Promise(r => setTimeout(r, ms));
+  const say = (c, h) => { const p = el('p', c + ' in', h); p.lang = 'en'; B.append(p); return p; };
+  async function type(p, s, ok, ms = 55) { const t = document.createTextNode(''), c = el('span', 'ct'); p.append(t, c); for (const ch of s) { if (!ok()) return t; t.data += ch; await zz(ms); } return t; }
+  const acts = [
+    async ok => { const p = say('me'); for (const w of ['I… ', 'um… ', 'movie… ', 'I…']) { if (!ok()) return; p.append(el('span', 'w', w.replace(/ $/, '&nbsp;'))); await zz(520); } p.append(el('span', 'ct')); await zz(1300); },
+    async ok => { const p = say('me'); await type(p, 'Can I get a ', ok, 45); if (!ok()) return; p.querySelector('.ct').remove(); p.append(el('span', 'gap'), '?'); await zz(2300); },
+    async ok => { say('yo', '<span class="fz">Whatcha gonna do</span> tonight?'); await zz(1100); if (!ok()) return; const p = say('me'); await type(p, 'Tonight… what?', ok, 60); await zz(1300); },
+    async ok => { const p = say('me sm'), t = await type(p, 'I think we should…', ok, 45); await zz(420); if (!ok()) return; p.classList.remove('in'); p.classList.add('go'); await zz(500); while (t.data && ok()) { t.data = t.data.slice(0, -1); await zz(26); } await zz(600); },
+    async ok => { say('yo', 'How was your weekend?'); await zz(750); if (!ok()) return; const p = say('me'); await type(p, 'Good.', ok, 80); await zz(500); if (!ok()) return; say('me', dots); await zz(1700); },
+    async ok => { const p = say('me', 'I gave <span class="sw">up</span> coffee?'), s = p.querySelector('.sw'); for (const w of ['off', 'out', 'up', 'in', 'off', 'up']) { await zz(430); if (!ok()) return; s.textContent = w; } await zz(700); },
+    async () => { say('me', dots); await zz(2600); }
+  ];
+  const end = ['I… um… movie… I…', 'Can I get a <span class="gap"></span>?', 'Tonight… what?', 'I think we should…', 'Good.', 'I gave <span class="sw">off</span> coffee?', dots];
+  async function loop() {
+    const me = ++run, ok = () => me === run;
+    if (still) { B.replaceChildren(); say('me', list.length ? end[list[at % list.length]] : dots); return; }
+    while (ok()) { B.replaceChildren(); if (!list.length) { say('me', dots); return; } await acts[list[at % list.length]](ok); if (ok()) { at++; await zz(150); } }
+  }
+  bx.forEach((b, i) => b.addEventListener('change', () => { list = list.filter(k => k !== i); if (b.checked) list.unshift(i); at = 0; loop(); }));
+  loop();
+  window.__ask = () => ({ x: Math.round(x), st: st.map(Math.round), level: (rd[cur()] || {}).value, bub: B.innerText, list });
+})();
+</script></body>
 </html>
